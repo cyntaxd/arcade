@@ -1,4 +1,15 @@
-/* universal */
+/* universal and general */
+:root {
+
+    --space-1: 0.25rem;
+    --space-2: 0.50rem;
+    --space-3: 1rem;
+    --space-4: 2rem;
+    --space-5: 3rem;
+
+    --transition-fast: 100ms ease;
+}
+
 .flex { display: flex; }
 .row { flex-direction: row; }
 .column { flex-direction: column; }
@@ -7,11 +18,28 @@
 .around { justify-content: space-around; }
 .between { justify-content: space-between; }
 
+.m-auto { margin-inline: auto; }
+.m-space { margin: 0 1.5rem; }
+
 .pointer { cursor: pointer; }
 .none { text-decoration: none; }
 .underline:hover { text-decoration: underline; }
+
+.absolute { position: absolute; }
 
 html,
 body {
     min-height: 100%;
 }
+
+/* main */
+body {
+    background-color: #030f16;
+}
+
+nav {
+    background-color: #08283b;
+    padding: var(--space-3);
+}
+
+/* homepage */
