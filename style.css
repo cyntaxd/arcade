@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@100..1000&display=swap');
+
 /* universal and general */
 :root {
 
@@ -35,11 +37,21 @@ body {
 /* main */
 body {
     background-color: #030f16;
+    color: #a6bac5;
+    font-family: 'DM Sans', sans-serif;
+    margin: 0;
 }
 
 nav {
     background-color: #08283b;
-    padding: var(--space-3);
+    padding: 0 var(--space-4);
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+}
+
+.nav-links {
+    gap: var(--space-3)
 }
 
 /* homepage */
