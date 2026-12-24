@@ -1,0 +1,17 @@
+/* universal */
+.flex { display: flex; }
+.row { flex-direction: row; }
+.column { flex-direction: column; }
+.center { align-items: center; }
+.start { align-items: start; }
+.around { justify-content: space-around; }
+.between { justify-content: space-between; }
+
+.pointer { cursor: pointer; }
+.none { text-decoration: none; }
+.underline:hover { text-decoration: underline; }
+
+html,
+body {
+    min-height: 100%;
+}
