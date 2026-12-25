@@ -27,14 +27,30 @@ const colors = {
 };
 
 window.onload = function() {
-    board = document.getElementById('board');
-    board.height = total_row * blockSize;
-    board.width = total_col * blockSize;
+    board = document.getElementById("board");
     context = board.getContext("2d");
 
-    placeFood();
+    setDifficulty(17, 17);
+
     document.addEventListener("keyup", changeDirection);
-    setInterval(update, 1000/5);
+
+    document.getElementById("bigArea").addEventListener("click", () => {
+        setDifficulty(21, 21);
+    });
+
+    document.getElementById("mediumArea").addEventListener("click", () => {
+        setDifficulty(17, 17);
+    });
+
+    document.getElementById("smallArea").addEventListener("click", () => {
+        setDifficulty(13, 13);
+    });
+
+    document.getElementById("impossible").addEventListener("click", () => {
+        setDifficulty(9, 9);
+    });
+
+    setInterval(update, 1000 / 5);
 }
 
 function update() {
@@ -131,18 +147,36 @@ function changeDirection(e) {
         speedX = 0;
         speedY = -1;
     }
-    else if ((e.code == "ArrowDown" || e.code == "KeyS") && speedY != -1) {
+    else if ((e.code == "ArrowDown" || e.code == "KeyS" ) && speedY != -1) {
         speedX = 0;
         speedY = 1;
     }
-    else if ((e.code == "ArrowLeft" || e.code == "KeyA") && speedX != 1) {
+    else if ((e.code == "ArrowLeft" || e.code == "KeyA" ) && speedX != 1) {
         speedX = -1;
         speedY = 0;
     }
-    else if ((e.code == "ArrowRight" || e.code == "KeyD") && speedX != -1) {
+    else if ((e.code == "ArrowRight" || e.code =="KeyD" ) && speedX != -1) {
         speedX = 1;
         speedY = 0;
     }
+}
+
+function setDifficulty(rows, cols) {
+    total_row = rows;
+    total_col = cols;
+
+    board.width = total_col * blockSize;
+    board.height = total_row * blockSize;
+
+    snakeX = Math.floor(total_col / 2) * blockSize;
+    snakeY = Math.floor(total_row / 2) * blockSize;
+
+    speedX = 0;
+    speedY = 0;
+    snakeBody = [];
+    gameOver = false;
+
+    placeFood()
 }
 
 function placeFood() {
