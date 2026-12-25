@@ -17,6 +17,15 @@ let foodY;
 
 let gameOver = false;
 
+const colors = {
+    board: "#071a24",
+    grid: "#123a47",
+    snake: "#79d89b",
+    snakeHead: "#b8f2c9",
+    apple: "#ff6b6b",
+    appleStem: "#d9b56d"
+};
+
 window.onload = function() {
     board = document.getElementById('board');
     board.height = total_row * blockSize;
@@ -25,7 +34,7 @@ window.onload = function() {
 
     placeFood();
     document.addEventListener("keyup", changeDirection);
-    setInterval(update, 1000/10);
+    setInterval(update, 1000/5);
 }
 
 function update() {
@@ -33,11 +42,11 @@ function update() {
         return;
     }
 
-    context.fillStyle = "green";
+    context.fillStyle = colors.board;
     context.fillRect(0, 0, board.width, board.height);
 
-    context.fillStyle = "yellow";
-    context.fillRect(foodX, foodY, blockSize, blockSize);
+    drawGrid();
+    drawApple();
 
     if (snakeX == foodX && snakeY == foodY) {
         snakeBody.push([foodX, foodY]);
@@ -48,15 +57,18 @@ function update() {
         snakeBody[i] = snakeBody[i - 1];
     }
     if (snakeBody.length) {
-        snakeBody.length[0] = [snakeX, snakeY];
+        snakeBody[0] = [snakeX, snakeY];
     }
 
-    context.fillStyle = "white";
     snakeX += speedX * blockSize;
     snakeY += speedY * blockSize;
-    context.fillRect(snakeX, snakeY, blockSize, blockSize);
+
+    context.fillStyle = colors.snakeHead;
+    drawBlock(snakeX, snakeY);
+
+    context.fillStyle = colors.snake;
     for (let i = 0; i < snakeBody.length; i++) {
-        context.fillRect(snakeBody[i][0], snakeBody[i][1], blockSize, blockSize);
+        drawBlock(snakeBody[i][0], snakeBody[i][1]);
     }
 
     if (snakeX < 0
@@ -73,6 +85,45 @@ function update() {
             alert('game over')
         }
     }
+}
+
+function drawGrid() {
+    context.strokeStyle = colors.grid;
+    context.lineWidth = 1;
+
+    for (let x = blockSize; x < board.width; x += blockSize) {
+        context.beginPath();
+        context.moveTo(x + 0.5, 0);
+        context.lineTo(x + 0.5, board.height);
+        context.stroke();
+    }
+
+    for (let y = blockSize; y < board.height; y += blockSize) {
+        context.beginPath();
+        context.moveTo(0, y + 0.5);
+        context.lineTo(board.width, y + 0.5);
+        context.stroke();
+    }
+}
+
+function drawBlock(x, y) {
+    context.fillRect(x + 2, y + 2, blockSize - 4, blockSize - 4);
+}
+
+function drawApple() {
+    context.fillStyle = colors.apple;
+    context.beginPath();
+    context.arc(
+        foodX + blockSize / 2,
+        foodY + blockSize / 2 + 1,
+        blockSize * 0.34,
+        0,
+        Math.PI * 2
+    );
+    context.fill();
+
+    context.fillStyle = colors.appleStem;
+    context.fillRect(foodX + blockSize / 2 - 1, foodY + 3, 3, 7);
 }
 
 function changeDirection(e) {
@@ -92,4 +143,9 @@ function changeDirection(e) {
         speedX = 1;
         speedY = 0;
     }
+}
+
+function placeFood() {
+    foodX = Math.floor(Math.random() * total_col) * blockSize;
+    foodY = Math.floor(Math.random() * total_row) * blockSize;
 }
