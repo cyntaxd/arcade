@@ -6,7 +6,7 @@
     --page-bg: #030f16;
     --dark-page-hi: #052030;
     --page-hi: #08283b;
-    --page-item: #0d3e5a;
+    --page-item: #093147;
     --bg-hover: #292b3d;
 
     --border: #123a47;
@@ -110,9 +110,17 @@ button {
 /* homepage */
 
 .game {
-    background-color: var(--page-item);
+    background-color: transparent;
+    border: 1px solid var(--border-subtle);
     padding: var(--space-3);
     width: 18%;
+    transition: border var(--transition-fast);
+    cursor: pointer;
+}
+
+.game:hover {
+    border: 1px solid var(--border-bright);
+    box-shadow: 0 0 18px var(--bg-hover);
 }
 
 .game img {
