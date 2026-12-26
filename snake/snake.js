@@ -1,3 +1,5 @@
+const gameAlert = document.getElementById('gameAlert');
+
 let blockSize = 25;
 let total_row = 17;
 let total_col = 17;
@@ -92,13 +94,13 @@ function update() {
         || snakeY < 0
         || snakeY > total_row * blockSize) {
         gameOver = true;
-        alert("game over");
+        gameAlert.classList.remove('hidden')
         }
     
     for (let i = 0; i < snakeBody.length; i++) {
         if (snakeX == snakeBody[i][0] && snakeY == snakeBody[i][1]) {
             gameOver = true;
-            alert('game over')
+            gameAlert.classList.remove('hidden')
         }
     }
 }
@@ -182,4 +184,8 @@ function setDifficulty(rows, cols) {
 function placeFood() {
     foodX = Math.floor(Math.random() * total_col) * blockSize;
     foodY = Math.floor(Math.random() * total_row) * blockSize;
+}
+
+function restart() {
+    gameOver = false;
 }
