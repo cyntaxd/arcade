@@ -94,13 +94,13 @@ function update() {
         || snakeY < 0
         || snakeY > total_row * blockSize) {
         gameOver = true;
-        gameAlert.classList.remove('hidden')
+        gameAlert.classList.remove('hidden');
         }
     
     for (let i = 0; i < snakeBody.length; i++) {
         if (snakeX == snakeBody[i][0] && snakeY == snakeBody[i][1]) {
             gameOver = true;
-            gameAlert.classList.remove('hidden')
+            gameAlert.classList.remove('hidden');
         }
     }
 }
@@ -187,5 +187,10 @@ function placeFood() {
 }
 
 function restart() {
-    gameOver = false;
+    setDifficulty(total_row, total_col);
+    gameAlert.classList.add('hidden');
+}
+
+function hideGameAlert() {
+    gameAlert.classList.add('hidden');
 }

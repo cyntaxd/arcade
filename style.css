@@ -80,3 +80,22 @@ a {
     border-radius: 12px;
     box-shadow: 0 10px 30px #00000066;
 }
+
+.board-container {
+    position: relative;
+    width: 50%;
+}
+
+.board-container #board {
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+}
+
+.board-container #gameAlert {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+}
