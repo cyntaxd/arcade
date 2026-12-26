@@ -111,6 +111,13 @@ button {
 
 .game {
     background-color: var(--page-item);
+    padding: var(--space-3);
+    width: 18%;
+}
+
+.game img {
+    width: 100%;
+    height: auto;
 }
 
 /* game-specific */
@@ -125,7 +132,7 @@ button {
 
 .board-container {
     position: relative;
-    width: 50%;
+    width: 30%;
 }
 
 .board-container #board {
