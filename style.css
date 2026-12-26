@@ -6,8 +6,12 @@
     --page-bg: #030f16;
     --page-hi: #08283b;
     --page-item: #0d3e5a;
+    --bg-hover: #292b3d;
 
     --border: #123a47;
+    --border-muted: #767996;
+    --border-subtle: #4a4c5f;
+    --border-bright: #aaafd8;
 
     --text: #a6bac5;
 
@@ -75,11 +79,34 @@ a {
     gap: var(--space-3);
 }
 
+/* scrollbar */
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  border-left: 1px solid var(--border-muted);
+  background: var(--border-subtle);
+}
+
+::-webkit-scrollbar-thumb {
+  border-left: 1px solid var(--border-muted);
+  background: var(--bg-hover);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  border-left: 1px solid var(--border-muted);
+  background: var(--bg-hover);
+}
+
 /* homepage */
 
 .game {
     background-color: var(--page-item);
 }
+
+/* game-specific */
 
 #board {
     display: block;
@@ -118,7 +145,7 @@ a {
 
 #gameAlert button {
     width: auto;
-    height: fit-content;
+    max-height: 100%;
     background-color: var(--page-hi);
     color: var(--text);
 }
