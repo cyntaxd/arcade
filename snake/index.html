@@ -6,7 +6,7 @@
         <link rel="icon" href="../content/icon.png">
     </head>
     <body>
-        <nav class="flex row center between">
+        <nav class="flex row center justify-between">
             <a href="../" class="none underline"><h1>cyn's arcade</h1></a>
             <div class="nav-links flex">
                 <a href="../about/" class="none underline">about</a>
@@ -24,14 +24,16 @@
                     <button id="impossible">impossible</button>
                 </div>
             </div>
-            <div class="board-container">
-                <canvas id="board"></canvas>
+            <div class="flex justify-center">
+                <div class="board-container">
+                    <canvas id="board"></canvas>
 
-                <div id="gameAlert" class="absolute hidden">
-                    <h2>Game over!</h2>
-                    <button onclick="restart()">restart</button>
-                    <button onclick="hideGameAlert()">close</button>
-                </div>
+                    <div id="gameAlert" class="absolute hidden">
+                        <h2>Game over!</h2>
+                        <button onclick="restart()">restart</button>
+                        <button onclick="hideGameAlert()">close</button>
+                    </div>
+                </div>    
             </div>
         </div>
         

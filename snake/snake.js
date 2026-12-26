@@ -50,6 +50,7 @@ window.onload = function() {
 
     document.getElementById("impossible").addEventListener("click", () => {
         setDifficulty(9, 9);
+        setInterval(update, 1000 / 3)
     });
 
     setInterval(update, 1000 / 5);

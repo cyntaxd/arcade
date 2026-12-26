@@ -3,6 +3,14 @@
 /* universal and general */
 :root {
 
+    --page-bg: #030f16;
+    --page-hi: #08283b;
+    --page-item: #0d3e5a;
+
+    --border: #123a47;
+
+    --text: #a6bac5;
+
     --space-1: 0.25rem;
     --space-2: 0.50rem;
     --space-3: 1rem;
@@ -15,10 +23,11 @@
 .flex { display: flex; }
 .row { flex-direction: row; }
 .column { flex-direction: column; }
-.center { align-items: center; }
-.start { align-items: start; }
-.around { justify-content: space-around; }
-.between { justify-content: space-between; }
+.align-center { align-items: center; }
+.align-start { align-items: start; }
+.justify-center { justify-content: center; }
+.justify-around { justify-content: space-around; }
+.justify-between { justify-content: space-between; }
 
 .m-auto { margin-inline: auto; }
 .m-space { margin: 0 1.5rem; }
@@ -44,14 +53,14 @@ body {
 
 /* main */
 body {
-    background-color: #030f16;
-    color: #a6bac5;
+    background-color: var(--page-bg);
+    color: var(--text);
     font-family: 'DM Sans', sans-serif;
     margin: 0;
 }
 
 nav {
-    background-color: #08283b;
+    background-color: var(--page-hi);
     padding: 0 var(--space-4);
     width: 100%;
     box-sizing: border-box;
@@ -59,7 +68,7 @@ nav {
 }
 
 a {
-    color: #a6bac5;
+    color: var(--text);
 }
 
 .nav-links {
@@ -69,14 +78,14 @@ a {
 /* homepage */
 
 .game {
-    background-color: #0d3e5a;
+    background-color: var(--page-item);
 }
 
 #board {
     display: block;
     max-width: 50%;
     height: auto;
-    border: 4px solid #123a47;
+    border: 4px solid var(--border);
     border-radius: 12px;
     box-shadow: 0 10px 30px #00000066;
 }
@@ -98,4 +107,18 @@ a {
     left: 50%;
     transform: translate(-50%, -50%);
     z-index: 1;
+}
+
+#gameAlert {
+    background-color: var(--page-item);
+    border: 2px solid var(--border);
+    border-radius: 1px;
+    padding: var(--space-4);
+}
+
+#gameAlert button {
+    width: auto;
+    height: fit-content;
+    background-color: var(--page-hi);
+    color: var(--text);
 }
