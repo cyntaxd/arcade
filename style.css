@@ -4,11 +4,13 @@
 :root {
 
     --page-bg: #030f16;
+    --dark-page-hi: #052030;
     --page-hi: #08283b;
     --page-item: #0d3e5a;
     --bg-hover: #292b3d;
 
     --border: #123a47;
+    --border-dark: #0a2027;
     --border-muted: #767996;
     --border-subtle: #4a4c5f;
     --border-bright: #aaafd8;
@@ -75,6 +77,11 @@ a {
     color: var(--text);
 }
 
+button {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+}
+
 .nav-links {
     gap: var(--space-3);
 }
@@ -137,15 +144,36 @@ a {
 }
 
 #gameAlert {
-    background-color: var(--page-item);
+    background-color: var(--page-bg);
     border: 2px solid var(--border);
     border-radius: 1px;
     padding: var(--space-4);
 }
 
 #gameAlert button {
-    width: auto;
-    max-height: 100%;
-    background-color: var(--page-hi);
-    color: var(--text);
+    width: 5rem;
+    height: 1.5rem;
+    background-color: transparent;
+    border: 1px solid var(--border-subtle);
+    transition: border var(--transition-fast);
+    transition: font-weight var(--transition-fast);
+}
+
+#gameAlert button:hover {
+    border: 1px solid var(--border-bright);
+    font-weight: bold;
+}
+
+.difficulty button {
+    width: 5rem;
+    height: 1.5rem;
+    background-color: transparent;
+    border: 1px solid var(--border-subtle);
+    transition: border var(--transition-fast);
+    transition: font-weight var(--transition-fast);
+}
+
+.difficulty button:hover {
+    border: 1px solid var(--border-bright);
+    font-weight: bold;
 }
