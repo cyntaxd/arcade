@@ -18,6 +18,7 @@ let foodX;
 let foodY;
 
 let gameOver = false;
+let gameInterval;
 
 const colors = {
     board: "#071a24",
@@ -38,22 +39,29 @@ window.onload = function() {
 
     document.getElementById("bigArea").addEventListener("click", () => {
         setDifficulty(21, 21);
+        clearInterval(gameInterval);
+        gameInterval = setInterval(update, 1000 / 5);
     });
 
     document.getElementById("mediumArea").addEventListener("click", () => {
         setDifficulty(17, 17);
+        clearInterval(gameInterval);
+        gameInterval = setInterval(update, 1000 / 5);
     });
 
     document.getElementById("smallArea").addEventListener("click", () => {
         setDifficulty(13, 13);
+        clearInterval(gameInterval);
+        gameInterval = setInterval(update, 1000 / 5);
     });
 
     document.getElementById("impossible").addEventListener("click", () => {
         setDifficulty(9, 9);
-        setInterval(update, 1000 / 3)
+        clearInterval(gameInterval);
+        gameInterval = setInterval(update, 1000 / 10);
     });
 
-    setInterval(update, 1000 / 5);
+    gameInterval = setInterval(update, 1000 / 5);
 }
 
 function update() {
