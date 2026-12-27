@@ -20,16 +20,16 @@
         </nav>
         <div class="m-cap">
 
-            <header>
-                <button class="icon-btn" id="help-btn" title="How to play">❔</button>
+            <header class="flex justify-between align-center">
+                <button class="icon-btn flex align-center" id="help-btn" title="How to play">❔</button>
                 <h1>wordguessr</h1>
-                <button class="icon-btn" id="stats-btn" title="Statistics">📊</button>
+                <button class="icon-btn flex align-center" id="stats-btn" title="Statistics">📊</button>
             </header>
 
             <div id="message-container"></div>
 
-            <main id="game-container">
-                <div id="board-container">
+            <main id="game-container" class="flex column align-center">
+                <div id="board-container" class="flex align-center justify-center">
                     <div id="board"></div>
                 </div>
                 <div id="keyboard"></div>
@@ -58,20 +58,20 @@
                 <div class="modal-content" style="text-align: left;">
                     <h2>How to Play</h2>
                     <p style="color: #4b5563; margin-bottom: 15px;">Guess the word in 6 tries</p>
-                    <ul style="margin: 15px 0; padding-left: 20px; color: #1f2937; line-height: 1.6;">
+                    <ul style="padding-left: 20px; color: #1f2937; line-height: 1.6;" class="margin-sandwich">
                         <li>Each guess must be a valid 5 letter word</li>
                         <li>The color of each tile will change to show you how close your guess was.</li>
                     </ul>
-                    <div style="display: flex; flex-direction: column; gap: 8px; margin: 15px 0;">
-                        <div style="display: flex; align-items: center; gap: 10px;">
+                    <div class="flex column gap-2 margin-sandwich">
+                        <div style="gap: 10px;" class="flex align-center">
                             <div style="width: 30px; height: 30px; background: var(--correct); border-radius: 4px;"></div>
                             <span>Correct letter, correct spot</span>
                         </div>
-                        <div style="display: flex; align-items: center; gap: 10px;">
+                        <div style="gap: 10px;" class="flex align-center">
                             <div style="width: 30px; height: 30px; background: var(--present); border-radius: 4px;"></div>
                             <span>Correct letter, wrong spot</span>
                         </div>
-                        <div style="display: flex; align-items: center; gap: 10px;">
+                        <div style="gap: 10px;" class="flex align-center">
                             <div style="width: 30px; height: 30px; background: var(--absent); border-radius: 4px;"></div>
                             <span>Letter not in the word</span>
                         </div>
