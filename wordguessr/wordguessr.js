@@ -278,3 +278,24 @@ function handleLoss() {
         openModal('stats-modal');
     }, 800);
 }
+
+function showMessage(msg) {
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.innerHTML = msg;
+    messageContainer.appendChild(toast);
+    setTimeout(() => toast.classList.add('show'), 10);
+    setTimeout(() => {
+        toast.classList.remove('remove');
+        setTimeout(() => toast.remove(), 250);
+    }, 2500);
+}
+
+function shakeRow(rowIdx) {
+    const rows = document.querySelectorAll('.row');
+    if (rows[rowIdx]) {
+        rows[rowIdx].style.animations = 'shake 0.5s';
+        setTimeout(() => (rows[rowIdx].style.animation = ''), 500);
+    }
+}
+
