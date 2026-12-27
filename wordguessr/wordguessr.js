@@ -151,3 +151,29 @@ function handleInput(key) {
     }
 }
 
+function addLetter(letter) {
+    if (currentGuess.length >= WORD_LENGTH) return;
+    const tile = document.getElementById(
+        `tile-${guesses.length}-${currentGuess.length}`
+    );
+    if (tile) {
+        currentGuess += letter;
+        tile.textContent = letter;
+        tile.setAttribute('data-state', 'active');
+        tile.classList.add('pop');
+        setTimeout(() => tile.classList.remove('pop'), 100);
+    }
+}
+
+function deleteLetter() {
+    if (currentGuess.length == 0) return;
+    const tile = document.getElementById(
+        `tile-${guesses.length}-${currentGuess.length - 1}`
+    );
+    if (tile) {
+        tile.textContent = '';
+        tile.removeAttribute('data-state');
+        currentGuess = currentGuess.slice(0, -1);
+    }
+}
+
