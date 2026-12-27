@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>wordguessr | cyn's arcade</title>
+        <link rel="stylesheet" href="../style.css">
+        <link rel="stylesheet" href="wordguessr.css">
+        <link rel="icon" href="../content/wordguessricon.png">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@700&display=swap" rel="stylesheet">
+    </head>
+    <body>
+        <nav class="flex row align-center justify-between">
+            <a href="../" class="none"><h1>cyn's arcade</h1></a>
+            <div class="nav-links flex">
+                <a href="../about/" class="none underline">about</a>
+                <a href="https://cyntax.me" class="none underline">my page</a>
+            </div>
+        </nav>
+        <div class="m-cap">
+
+            <header>
+                <button class="icon-btn" id="help-btn" title="How to play">❔</button>
+                <h1>wordguessr</h1>
+                <button class="icon-btn" id="stats-btn" title="Statistics">📊</button>
+            </header>
+
+            <div id="message-container"></div>
+
+            <main id="game-container">
+                <div id="board-container">
+                    <div id="board"></div>
+                </div>
+                <div id="keyboard"></div>
+            </main>
+
+            <div id="stats-modal" class="modal">
+                <div class="modal-content">
+                    <h2 id="stats-title">STATISTICS</h2>
+                    <div id="game-over-msg"></div>
+                    <div class="stats-grid">
+                        <div class="stat-item"><span class="stat-val" id="stat-played">0</span><span class="stat-label">Played</span></div>
+                        <div class="stat-item"><span class="stat-val" id="stat-win">0</span><span class="stat-label">Win %</span></div>
+                        <div class="stat-item"><span class="stat-val" id="stat-streak">0</span><span class="stat-label">Streak</span></div>
+                        <div class="stat-item"><span class="stat-val" id="stat-max">0</span><span class="stat-label">Max</span></div>
+                    </div>
+
+                    <div class="btn-container">
+                        <button class="btn-primary" id="play-again-btn" onclick="resetGame()">PLAY AGAIN</button>
+                        <button class="btn-secondary" onclick="closeModal('stats-modal')">CLOSE</button>
+                        <button class="btn-danger" onclick="resetStats()">RESET ALL PROGRESS</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="help-modal" class="modal">
+                <div class="modal-content" style="text-align: left;">
+                    <h2>How to Play</h2>
+                    <p style="color: #4b5563; margin-bottom: 15px;">Guess the word in 6 tries</p>
+                    <ul style="margin: 15px 0; padding-left: 20px; color: #1f2937; line-height: 1.6;">
+                        <li>Each guess must be a valid 5 letter word</li>
+                        <li>The color of each tile will change to show you how close your guess was.</li>
+                    </ul>
+                    <div style="display: flex; flex-direction: column; gap: 8px; margin: 15px 0;">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <div style="width: 30px; height: 30px; background: var(--correct); border-radius: 4px;"></div>
+                            <span>Correct letter, correct spot</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <div style="width: 30px; height: 30px; background: var(--present); border-radius: 4px;"></div>
+                            <span>Correct letter, wrong spot</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <div style="width: 30px; height: 30px; background: var(--absent); border-radius: 4px;"></div>
+                            <span>Letter not in the word</span>
+                        </div>
+                    </div>
+                    <button class="btn-primary" onclick="closeModal('help-modal')" style="display: block; margin: 20px auto 0;">GOT IT!</button>
+                </div>
+            </div>
+
+        </div>
+        <script src="wordguessr.js"></script>
+    </body>
+</html>
