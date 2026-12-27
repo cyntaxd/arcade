@@ -111,3 +111,43 @@ function createBoard() {
         boardElement.appendChild(row);
     }
 }
+
+function createKeyboard() {
+    const layout = [
+        ['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'P', 'P'],
+        ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L'],
+        ['ENTER', 'Z', 'X', 'C', 'V', 'B', 'N', 'M', 'DEL'],
+    ];
+
+    keyboardElement.innerHTML = '';
+    layout.forEach((rowKeys) => {
+        const row = document.createElement('div');
+        row.className = 'keyboard-row'
+        rowKeys.forEach((key) => {
+            const btn = document.createElement('button');
+            btn.className = 
+                'key' + (key === "ENTER" || key === "DEL" ? ' large' : '');
+            btn.textContent = key;
+            btn.id = `key-${key}`;
+            btn.onclick = (e) => {
+                e.preventDefault();
+                handleInput(key);
+            };
+            row.appendChild(btn);
+        });
+        keyboardElement.appendChild(row);
+    });
+}
+
+function handleInput(key) {
+    if (gameOver || isAnimating) return;
+
+    if (key === 'ENTER') {
+        submitGuess();
+    } else if (key === 'DEL' || key === 'Backspace') {
+        deleteLetter();
+    } else if (/^[A-Z]$/i.test(key) && currentGuess.length < WORD_LENGTH) {
+        addLetter(key.toUpperCase());
+    }
+}
+
