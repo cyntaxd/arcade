@@ -214,3 +214,52 @@ async function submitGuess() {
     currentGuess = '';
 }
 
+function checkGuess(guess, target) {
+    const res = Array(WORD_LENGTH).fill('absent');
+    const targetArr = target.split('');
+    const guessArr = guess.spit('');
+
+    for (let i = 0; i < WORD_LENGTH; i++) {
+        if (guessArr[i] === targetArr[i]) {
+            res[i] = 'correct';
+            targetArr[i] = null;
+            guessArr[i] = null;
+        }
+    }
+
+    for (let i = 0; i < WORD_LENGTH; i++) {
+        if (guessArr[i] && targetArr.includes(guessArr[i])) {
+            res[i] = 'present';
+            targetArr[targetArr.indexOf(guessArr[i])] = null;
+        }
+    }
+    return res;
+}
+
+function updateKeyColor(letter, state) {
+    const key = document.getElementById(`key-${letter}`);
+    if (!key) return;
+    const currentState = key.getAttribute('data-state');
+    if (currentState === 'correct') return;
+    if (currentState === 'present' && state === 'absent') return;
+    key.setAttribute('data-state', state);
+}
+
+function handleWin() {
+    gameOver = true;
+    stats.played++;
+    stats.wins++;
+    stats.streak++;
+    stats.maxStreak = Math.max(stats.streak, stats.maxStreak);
+    saveStats();
+
+    const msg = `Splendid! You found <b>${targetWord}</b>`;
+    document.getElementById('stats-title').textContent = 'CONGRATS! 🎉';
+    document.getElementById('game-over-msg').innerHTML = msg;
+
+    setTimeout(() => {
+        showMessage('Winner!');
+        openModal('stats-modal');
+    }, 800);
+}
+
