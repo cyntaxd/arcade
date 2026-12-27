@@ -263,3 +263,18 @@ function handleWin() {
     }, 800);
 }
 
+function handleLoss() {
+    gameOver = true;
+    stats.played++;
+    stats.streak = 0;
+    saveStats();
+
+    const msg = `Unlucky. The correct word was <b>${targetWord}</b>. Better luck next time!`;
+    document.getElementById('stats-title').textContent = 'GAME OVER';
+    document.getElementById('game-over-msg').innerHTML = msg;
+
+    setTimeout(() => {
+        showMessage(targetWord);
+        openModal('stats-modal');
+    }, 800);
+}
