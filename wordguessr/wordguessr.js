@@ -177,3 +177,40 @@ function deleteLetter() {
     }
 }
 
+async function submitGuess() {
+    if (currentGuess.length !== WORD_LENGTH) {
+        showMessage('Not enough letters!');
+        shakeRow('guesses.length');
+        return;
+    }
+
+    isAnimating = true;
+    const row = guesses.length;
+    const result = checkGuess(currentGuess, targetWord);
+
+    keyboardElement.style.pointerEvents = 'none';
+
+    for (let i = 0; i < WORD_LENGTH; i++) {
+        const tile = document.getElementById(`tile-${row}-${i}`);
+        if (tile) {
+            tile.classList.add('flip');
+            await new Promise((r) => setTimeout(r, 200));
+            tile.setAttribute('data-state', result[i]);
+            tile.classList.remove('flip');
+            updateKeyColor(currentGuess[i], result[i]);
+        }
+    }
+
+    keyboardElement.style.pointerEvents = 'auto';
+    guesses.push(currentGuess);
+    isAnimating = false;
+
+    if (currentGuess === targetWord) {
+        handleWin();
+    } else if (guesses.length === MAX_GUESSES) {
+        handleLoss();
+    }
+
+    currentGuess = '';
+}
+
