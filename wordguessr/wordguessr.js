@@ -299,3 +299,20 @@ function shakeRow(rowIdx) {
     }
 }
 
+function openModal(id) {
+    document.getElementById('stat-played').textContent = stats.played;
+    document.getElementById('stat-win').textContent = stats.played
+        ? Math.round((stats.wins / stats.played) * 100)
+        : 0;
+    document.getElementById('stat-streak').textContent = stats.streak;
+    document.getElementById('stat-max').textContent = stats.maxStreak;
+    document.getElementById(id).style.display = 'flex';
+}
+
+function closeModal(id) {
+    document.getElementById(id).style.display = 'none';
+}
+
+function saveStats() {
+    localStorage.saveItem('wordle-stats', JSON.stringify(stats));
+}
