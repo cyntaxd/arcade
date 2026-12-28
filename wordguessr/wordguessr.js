@@ -104,7 +104,7 @@ function createBoard() {
         row.className = 'row';
         for (let j = 0; j < WORD_LENGTH; j++) {
             const title = document.createElement('div');
-            title.className = 'title';
+            title.className = 'tile';
             title.id = `tile-${i}-${j}`;
             row.appendChild(title);
         }
@@ -114,7 +114,7 @@ function createBoard() {
 
 function createKeyboard() {
     const layout = [
-        ['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'P', 'P'],
+        ['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P'],
         ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L'],
         ['ENTER', 'Z', 'X', 'C', 'V', 'B', 'N', 'M', 'DEL'],
     ];
@@ -180,7 +180,7 @@ function deleteLetter() {
 async function submitGuess() {
     if (currentGuess.length !== WORD_LENGTH) {
         showMessage('Not enough letters!');
-        shakeRow('guesses.length');
+        shakeRow(guesses.length);
         return;
     }
 
@@ -217,7 +217,7 @@ async function submitGuess() {
 function checkGuess(guess, target) {
     const res = Array(WORD_LENGTH).fill('absent');
     const targetArr = target.split('');
-    const guessArr = guess.spit('');
+    const guessArr = guess.split('');
 
     for (let i = 0; i < WORD_LENGTH; i++) {
         if (guessArr[i] === targetArr[i]) {
@@ -294,7 +294,7 @@ function showMessage(msg) {
 function shakeRow(rowIdx) {
     const rows = document.querySelectorAll('.row');
     if (rows[rowIdx]) {
-        rows[rowIdx].style.animations = 'shake 0.5s';
+        rows[rowIdx].style.animation = 'shake 0.5s';
         setTimeout(() => (rows[rowIdx].style.animation = ''), 500);
     }
 }
@@ -314,7 +314,7 @@ function closeModal(id) {
 }
 
 function saveStats() {
-    localStorage.saveItem('wordle-stats', JSON.stringify(stats));
+    localStorage.setItem('wordle-stats', JSON.stringify(stats));
 }
 
 function resetStats() {
@@ -346,8 +346,8 @@ function setupEventListeners() {
         handleInput(e.key.toUpperCase());
     })
 
-    document.getElementById('help-btn').onclick() = () => openModal('help-modal');
-    document.getElementById('stats-btn').onclick() = () => openModal('stats-modal');
+    document.getElementById('help-btn').onclick = () => openModal('help-modal');
+    document.getElementById('stats-btn').onclick = () => openModal('stats-modal');
 }
 
 window.onload = init;

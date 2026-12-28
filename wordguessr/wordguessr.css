@@ -104,7 +104,7 @@ header h1 {
     gap: 8px;
 }
 
-.title {
+.tile {
     width: clamp(48px, 13vw, 62px);
     height: clamp(48px, 13vw, 62px);
     border: 2px solid var(--tile-border);
