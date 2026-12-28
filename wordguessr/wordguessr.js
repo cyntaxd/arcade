@@ -340,3 +340,14 @@ function resetGame() {
     showMessage('New Word Loaded!');
 }
 
+function setupEventListeners() {
+    window.addEventListener('keydown', (e) => {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        handleInput(e.key.toUpperCase());
+    })
+
+    document.getElementById('help-btn').onclick() = () => openModal('help-modal');
+    document.getElementById('stats-btn').onclick() = () => openModal('stats-modal');
+}
+
+window.onload = init;
