@@ -316,3 +316,27 @@ function closeModal(id) {
 function saveStats() {
     localStorage.saveItem('wordle-stats', JSON.stringify(stats));
 }
+
+function resetStats() {
+    if (confirm('Reset your statistics? This cannot be undone.')) {
+        stats = { played: 0, wins: 0, streak: 0, maxStreak: 0 };
+        saveStats();
+        openModal('stats-modal');
+        showMessage('Progress Reset');
+    }
+}
+
+function resetGame() {
+    closeModal('stats-modal');
+    document.getElementById('game-over-msg').innerHTML = '';
+    document.getElementById('stats-title').textContent = 'STATISTICS';
+    currentGuess = '';
+    guesses = [];
+    gameOver = false;
+    isAnimating = false;
+    targetWord = WORDS[Math.floor(Math.random() * WORDS.length)];
+    createBoard();
+    createKeyboard();
+    showMessage('New Word Loaded!');
+}
+
