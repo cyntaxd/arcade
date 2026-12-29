@@ -345,7 +345,7 @@ function showMessage(msg) {
 }
 
 function shakeRow(rowIdx) {
-    const rows = document.querySelectorAll('.row');
+    const rows = document.querySelectorAll('#board .row');
     if (rows[rowIdx]) {
         rows[rowIdx].style.animation = 'shake 0.5s';
         setTimeout(() => (rows[rowIdx].style.animation = ''), 500);
