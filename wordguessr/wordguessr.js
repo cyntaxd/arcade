@@ -79,6 +79,9 @@ let currentGuess = '';
 let guesses = [];
 let gameOver = false;
 let isAnimating = false;
+let statsOpen = false;
+let helpOpen = false;
+
 let stats = JSON.parse(localStorage.getItem('wordle-stats')) || {
     played: 0,
     wins: 0,
@@ -370,8 +373,25 @@ function setupEventListeners() {
         setKeyboardButtonPressed(e.key.toUpperCase(), false);
     });
 
-    document.getElementById('help-btn').onclick = () => openModal('help-modal');
-    document.getElementById('stats-btn').onclick = () => openModal('stats-modal');
+    document.getElementById('help-btn').onclick = () => {
+        if (helpOpen == false) {
+            openModal('help-modal');
+            helpOpen = true;
+        } else if (helpOpen) {
+            closeModal('help-modal');
+            helpOpen = false;
+        }
+    }
+    document.getElementById('stats-btn').onclick = () => {
+        if (statsOpen == false) {
+            openModal('stats-modal');
+            statsOpen = true;
+        } else if (statsOpen) {
+            closeModal('stats-modal');
+            statsOpen = false;
+        }
+        
+    }
 }
 
 window.onload = init;
