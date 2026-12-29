@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <title>cross road | cyn's arcade</title>
+        <title>crossyroad | cyn's arcade</title>
+        <link rel="icon" href="../content/crossroad-icon.png">
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width">
+        <link rel="stylesheet" href="../style.css">
         <link rel="stylesheet" href="crossyroad.css">
     </head>
     <body>
@@ -20,7 +22,7 @@
 
             <div id="counter">0</div>
 
-            <div id="controls">
+            <div id="controls" class="flex align-end justify-center">
                 <div>
                     <button id="forward">
                         <svg width="30" height="30" viewBox="0 0 10 10">
@@ -29,13 +31,13 @@
                             </g>
                         </svg>
                     </button>
-                    <buttton id="left">
+                    <button id="left">
                         <svg width="30" height="30" viewBox="0 0 10 10">
                             <g transform="rotate(-90, 5, 5)">
-                                <path d="M5,4 L7,6 L3,6 L5,4" />
+                                <path d="M5,4 L7, 6 L3,6 L5,4" />
                             </g>
                         </svg>
-                    </buttton>
+                    </button>
                     <button id="backward">
                         <svg width="30" height="30" viewBox="0 0 10 10">
                             <g transform="rotate(180, 5, 5)">
@@ -53,12 +55,12 @@
                 </div>
             </div>
 
-            <div id="end">
+            <div id="end" class="flex align-center justify-center">
                 <button id="retry">Retry</button>
             </div>
-            
+
         </div>
         <script src='https://cdnjs.cloudflare.com/ajax/libs/three.js/99/three.min.js'></script>
-        <sript src="crossyroad.js"></sript>
+        <script src="crossyroad.js"></script>
     </body>
 </html>
