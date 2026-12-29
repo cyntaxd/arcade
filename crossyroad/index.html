@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>cross road | cyn's arcade</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width">
+        <link rel="stylesheet" href="crossyroad.css">
+    </head>
+    <body>
+
+        <nav class="flex row align-center justify-between">
+            <a href="../" class="none"><h1>cyn's arcade</h1></a>
+            <div class="nav-links flex">
+                <a href="../about/" class="none underline">about</a>
+                <a href="https://cyntax.me" class="none underline">my page</a>
+            </div>
+        </nav>
+
+        <div class="content">
+
+            <div id="counter">0</div>
+
+            <div id="controls">
+                <div>
+                    <button id="forward">
+                        <svg width="30" height="30" viewBox="0 0 10 10">
+                            <g transform="rotate(0, 5, 5)">
+                                <path d="M5,4 L7, 6 L3,6 L5,4" />
+                            </g>
+                        </svg>
+                    </button>
+                    <buttton id="left">
+                        <svg width="30" height="30" viewBox="0 0 10 10">
+                            <g transform="rotate(-90, 5, 5)">
+                                <path d="M5,4 L7,6 L3,6 L5,4" />
+                            </g>
+                        </svg>
+                    </buttton>
+                    <button id="backward">
+                        <svg width="30" height="30" viewBox="0 0 10 10">
+                            <g transform="rotate(180, 5, 5)">
+                                <path d="M5,4 L7,6 L3,6 L5,4" />
+                            </g>
+                        </svg>
+                    </button>
+                    <button id="right">
+                        <svg width="30" height="30" viewBox="0 0 10 10">
+                            <g transform="rotate(90, 5,5)">
+                                <path d="M5,4 L7,6 L3,6 L5,4" />
+                            </g>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div id="end">
+                <button id="retry">Retry</button>
+            </div>
+            
+        </div>
+        <script src='https://cdnjs.cloudflare.com/ajax/libs/three.js/99/three.min.js'></script>
+        <sript src="crossyroad.js"></sript>
+    </body>
+</html>
