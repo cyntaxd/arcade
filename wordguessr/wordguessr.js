@@ -147,7 +147,7 @@ function handleInput(key) {
 
     if (key === 'ENTER') {
         submitGuess();
-    } else if (key === 'DEL' || key === 'BACKSPACE') {
+    } else if (key === 'DELETE' || key === 'BACKSPACE') {
         deleteLetter();
     } else if (/^[A-Z]$/i.test(key) && currentGuess.length < WORD_LENGTH) {
         addLetter(key.toUpperCase());
@@ -193,6 +193,12 @@ function deleteLetter() {
         tile.textContent = '';
         tile.removeAttribute('data-state');
         currentGuess = currentGuess.slice(0, -1);
+    }
+}
+
+function clearCurrentGuess() {
+    while (currentGuess.length > 0) {
+        deleteLetter();
     }
 }
 
@@ -361,9 +367,19 @@ function resetGame() {
 
 function setupEventListeners() {
     window.addEventListener('keydown', (e) => {
+        const key = e.key.toUpperCase();
+
+        if (e.ctrlKey && (key === 'BACKSPACE' || key === 'DELETE')) {
+            e.preventDefault();
+            clearCurrentGuess();
+            return;
+        }
+
         if (e.ctrlKey || e.metaKey || e.altKey) return;
 
-        const key = e.key.toUpperCase();
+        if (key === 'BACKSPACE' || key === 'DELETE') {
+            e.preventDefault();
+        }
 
         setKeyboardButtonPressed(key, true);
         handleInput(key);
