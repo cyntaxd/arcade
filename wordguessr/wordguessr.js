@@ -322,11 +322,11 @@ function openModal(id) {
         : 0;
     document.getElementById('stat-streak').textContent = stats.streak;
     document.getElementById('stat-max').textContent = stats.maxStreak;
-    document.getElementById(id).style.display = 'flex';
+    document.getElementById(id).classList.remove('hidden');
 }
 
 function closeModal(id) {
-    document.getElementById(id).style.display = 'none';
+    document.getElementById(id).classList.add('hidden');
 }
 
 function saveStats() {

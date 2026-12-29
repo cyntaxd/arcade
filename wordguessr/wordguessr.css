@@ -18,12 +18,6 @@
 .padding-sandwich { padding: 15px 0; }
 .margin-sandwich { margin: 15px 0; }
 
-.wordguessr-app {
-    width: calc(100% - 3rem);
-    max-width: 500px;
-    margin: 1.5rem auto 0;
-}
-
 .wordguessr-app h1,
 .wordguessr-app h2,
 .wordguessr-app h3 {
@@ -35,9 +29,42 @@
     color: var(--text);
 }
 
-header {
+#content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 500px minmax(0, 1fr);
+    grid-template-areas: "help game stats";
+    align-items: start;
+    gap: 24px;
     width: 100%;
-    max-width: 500px;
+}
+
+@media (max-width: 1100px) {
+    #content {
+        grid-template-columns: 1fr;
+        grid-template-areas: 
+            "game"
+            "help" 
+            "stats";
+    
+    }
+
+    #help-modal .modal-content,
+    #stats-modal .modal-content {
+        margin-inline: auto;
+    }
+}
+
+#help-modal {
+    grid-area: help;
+}
+
+#stats-modal {
+    grid-area: stats;
+}
+
+header {
+    width: 25%;
+    margin: 0 auto 0 auto;
     padding: 12px 20px;
     border-bottom: 1px solid var(--header-border);
     flex-shrink: 0;
@@ -81,6 +108,7 @@ header h1 {
     width: 100%;
     max-width: 500px;
     padding: 15px;
+    grid-area: game;
 }
 
 #board-container {
@@ -250,18 +278,12 @@ header h1 {
 /* modals */
 
 .modal {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
     width: 100%;
-    height: 100%;
-    background-color: rgba(54, 57, 59, 0.418);
-    backdrop-filter: blur(4px);
-    z-index: 1000;
+    height: auto;
+    z-index: auto;
     justify-content: center;
     align-items: center;
-    padding: 20px;
+    padding: 0;
 }
 
 .modal-content {
@@ -272,8 +294,16 @@ header h1 {
     max-width: 420px;
     width: 100%;
     text-align: center;
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
     position: relative;
+    box-sizing: border-box;
+}
+
+#help-modal .modal-content {
+    margin-left: auto;
+}
+
+#stats-modal .modal-content {
+    margin-right: auto;
 }
 
 .modal h2 {
