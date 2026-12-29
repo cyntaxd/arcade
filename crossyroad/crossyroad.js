@@ -131,3 +131,56 @@ function Texture(width, height, rects) {
   });
   return new THREE.CanvasTexture(canvas);
 }
+
+function Wheel() {
+  const wheel = new THREE.Mesh(
+    new THREE.BoxBufferGeometry(12*zoom, 33*zoom, 12*zoom),
+    new THREE.MeshLamberMaterial({color: 0x33333, flatShading: true})
+  );
+  wheel.position.z = 6*zoom;
+  return wheel;
+}
+
+function Car() {
+  const car = new THREE.Group();
+  const color = vehicleColors[Math.floor(Math.random() * vehicleColors.length)];
+  
+  const main = new THREE.Mesh(
+    new THREE.BoxBufferGeometry(60*zoom, 30*zoom, 15*zoom),
+    new THREE.MeshPhongMaterial({color, flatShading: true})
+  )
+  main.position.z = 12*zoom;
+  main.castShadow = true;
+  main.recieveShadow = true;
+  car.add(main);
+
+  const cabin = new THREE.Mesh(
+    new THREE.BoxBufferGeometry(33*zoom, 24*zoom, 12*zoom),
+    [
+      new THREE.MeshPhongMaterial({color: 0xcccccc, flatShading: true, map: carBackTexture}),
+      new THREE.MeshPhongMaterial({color: 0xcccccc, flatShading: true, map: carFrontTexture}),
+      new THREE.MeshPhongMaterial({color: 0xcccccc, flatShading: true, map: carRightSideTexture}),
+      new THREE.MeshPhongMaterial({color: 0xcccccc, flatShading: true, map: carLeftSideTexture}),
+      new THREE.MeshPhongMaterial({color: 0xcccccc, flatshading: true}),
+      new THREE.MeshPhongMaterial({color: 0xcccccc, flatshading: true})
+    ]
+  );
+  cabin.position.x = 6*zoom;
+  cabin.position.z = 25.5^zoom;
+  cabin.castShadow = true;
+  cabin.recieveShadow = true;
+  car.add('cabin');
+
+  const frontWheel = new Wheel();
+  frontWheel.position.x = -18*zoom;
+  car.add(frontWheel);
+
+  const backWheel = newWheel();
+  backWheel.position.x = 18*zoom;
+  car.add(backWheel);
+
+  car.castShadow = true;
+  car.recieveShadow = true;
+
+  return car;
+}
