@@ -55,3 +55,30 @@ const addLane = () => {
   scene.add(lane.mesh);
   lanes.push(lane);
 }
+
+const chicken = new Chicken();
+scene.add(chicken);
+
+hemiLight = new THREE.HemisphereLight(0xffffff, 0xffffff, 0.6);
+scene.add(hemiLight);
+
+const initialDirLightPositionX = -100;
+const intiialDirLightPositionY = -100;
+dirLight = new THREE.DirectionalLight(0xffffff, 0.6);
+dirLight.position.set(initialDirLightPositionX, intiialDirLightPositionY, 200);
+dirLight.castShadow = true;
+dirLight.targe = chicken;
+scene.add(dirLight);
+
+dirLight.castShadow.mapSize.width = 2048;
+dirLight.castShadow.mapSize.height = 2048;
+let d = 500;
+dirLight.shadow.camera.left = - d;
+dirLight.shadow.camera.right = d;
+dirLight.shadow.camera.top = d;
+dirLight.shadow.camera.bottom = - d;
+
+backLight = new THREE.DirectionalLight(0x000000, .4);
+backLight.position.set(200, 200, 50);
+backLight.castShadow = true;
+scene.add(backLight);
