@@ -161,21 +161,21 @@ function Car() {
       new THREE.MeshPhongMaterial({color: 0xcccccc, flatShading: true, map: carFrontTexture}),
       new THREE.MeshPhongMaterial({color: 0xcccccc, flatShading: true, map: carRightSideTexture}),
       new THREE.MeshPhongMaterial({color: 0xcccccc, flatShading: true, map: carLeftSideTexture}),
-      new THREE.MeshPhongMaterial({color: 0xcccccc, flatshading: true}),
-      new THREE.MeshPhongMaterial({color: 0xcccccc, flatshading: true})
+      new THREE.MeshPhongMaterial({color: 0xcccccc, flatShading: true}),
+      new THREE.MeshPhongMaterial({color: 0xcccccc, flatShading: true})
     ]
   );
   cabin.position.x = 6*zoom;
   cabin.position.z = 25.5^zoom;
   cabin.castShadow = true;
   cabin.recieveShadow = true;
-  car.add('cabin');
+  car.add(cabin);
 
   const frontWheel = new Wheel();
   frontWheel.position.x = -18*zoom;
   car.add(frontWheel);
 
-  const backWheel = newWheel();
+  const backWheel = new Wheel();
   backWheel.position.x = 18*zoom;
   car.add(backWheel);
 
@@ -184,3 +184,40 @@ function Car() {
 
   return car;
 }
+
+function Truck() {
+  const truck = new THREE.Group();
+  const color = vehicleColors(Math.floor(Math.random() * vehicleColors.length));
+  
+  const base = new THREE.Mesh(
+    new THREE.BoxBufferGeometry(100*zoom, 25*zoom, 5*zoom),
+    new THREE.MeshLamberMaterial({color: 0xb4c6fc, flatShading: true})
+  );
+  base.position.z = 10*zoom;
+  truck.add(base);
+
+  const cargo = new THREE.Mesh(
+    new THREE.BoxBufferGeometry(75*zoom, 35*zoom, 40*zoom),
+    new THREE.MeshPhongMaterial({color: 0xb4c6fc, flatShading: true})
+  );
+  cargo.position.x = 15*zoom;
+  cargo.position.z = 30*zoom;
+  cargo.castShadow = true;
+  cargo.recieveShadow = true;
+  truck.add(cargo);
+
+  const frontWheel = new Wheel();
+  frontWheel.position.x = -38*zoom;
+  truck.add(frontWheel);
+
+  const middleWheel = new Wheel();
+  middleWheel.position.x = -10*zoom;
+  truck.add(middleWheel);
+
+  const backWheel = new Wheel();
+  backWheel.position.x = 30*zoom;
+  truck.add(backWheel);
+
+  return truck;
+}
+
