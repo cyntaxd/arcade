@@ -46,10 +46,12 @@
                         <div class="stat-item"><span class="stat-val" id="stat-max">0</span><span class="stat-label">Max</span></div>
                     </div>
 
-                    <div class="btn-container">
+                    <div class="btn-container flex column gap-3">
                         <button class="btn-primary" id="play-again-btn" onclick="resetGame()">PLAY AGAIN</button>
-                        <button class="btn-secondary" onclick="closeModal('stats-modal')">CLOSE</button>
-                        <button class="btn-danger" onclick="resetStats()">RESET ALL PROGRESS</button>
+                        <div class="flex justify-between">
+                            <button class="btn-secondary" onclick="closeModal('stats-modal')">CLOSE</button>
+                            <button class="btn-danger" onclick="resetStats()">RESET ALL PROGRESS</button>
+                        </div>
                     </div>
                 </div>
             </div>

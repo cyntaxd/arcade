@@ -335,19 +335,21 @@ header h1 {
     background-color: transparent;
     border: 1px solid #4a4c5f;
     color: #4b5563;
-    border: none;
-    padding: 12px;
-    border-radius: 12px;
+    padding: 10px;
     cursor: pointer;
     font-weight: 600;
     font-size: 0.9rem;
+}
+
+.btn-secondary:hover {
+    border: 1px solid #aaafd8;
+    color: #aaafd8;
 }
 
 .btn-danger {
     background-color: transparent;
     border: 1px solid #4a4c5f;
     color: #4b5563;
-    border: none;
     padding: 8px;
     cursor: pointer;
     font-weight: 600;
@@ -358,7 +360,7 @@ header h1 {
 
 .btn-danger:hover {
     color: #994545;
-    border: #630000;
+    border: 1px solid #630000;
     background-color: #63000093;
 }
 
@@ -367,7 +369,7 @@ header h1 {
     margin-bottom: 20px;
     padding: 15px;
     border-radius: 16px;
-    background: #f1f5f9;
+    background: #253c53;
     font-weight: 500;
     line-height: 1.5;
 }
