@@ -202,6 +202,17 @@ function clearCurrentGuess() {
     }
 }
 
+async function isValidWord(word) {
+    if (WORDS.includes(word)) {
+        return true;
+    }
+
+    const response = await fetch(
+        `https://api.dictionaryapi.dev/api/v2/entries/en/${word.toLowerCase()}`
+    );
+    return response.ok;
+}
+
 async function submitGuess() {
     if (currentGuess.length !== WORD_LENGTH) {
         showMessage('Not enough letters!');
@@ -210,6 +221,23 @@ async function submitGuess() {
     }
 
     isAnimating = true;
+
+    let valid;
+    try {
+        valid = await isValidWord(currentGuess);
+    } catch {
+        showMessage('Could not check word.');
+        isAnimating = false;
+        return;
+    }
+
+    if (!valid) {
+        showMessage('Not a word!');
+        shakeRow(guesses.length);
+        isAnimating = false;
+        return;
+    }
+
     const row = guesses.length;
     const result = checkGuess(currentGuess, targetWord);
 
