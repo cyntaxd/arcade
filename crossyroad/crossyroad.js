@@ -82,3 +82,31 @@ backLight = new THREE.DirectionalLight(0x000000, .4);
 backLight.position.set(200, 200, 50);
 backLight.castShadow = true;
 scene.add(backLight);
+
+const laneTypes = ['car', 'truck', 'forest'];
+const laneSpeeds = [2, 2.5, 3];
+const vehicleColors = [0xa52523, 0xbdb638, 0x78b14b];
+const threeHeights = [20, 45, 60];
+
+const initializeValues = () => {
+  lanes = generateLanes();
+  
+  currentLane = 0;
+  currentColumn = Math.floor(columns/2);
+
+  previousTimestamp = null;
+  
+  startMoving = false;
+  moves = [];
+  stepStartTimestamp;
+
+  chicken.position.x = 0;
+  chicken.position.y = 0;
+
+  dirLight.position.x = initialDirLightPositionX;
+  dirLight.position.y = intiialDirLightPositionY;
+}
+
+initializeValues();
+
+
