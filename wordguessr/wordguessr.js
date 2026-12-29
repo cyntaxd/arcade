@@ -147,7 +147,7 @@ function handleInput(key) {
 
     if (key === 'ENTER') {
         submitGuess();
-    } else if (key === 'DELETE' || key === 'BACKSPACE') {
+    } else if (key === 'DEL' || key === 'DELETE' || key === 'BACKSPACE') {
         deleteLetter();
     } else if (/^[A-Z]$/i.test(key) && currentGuess.length < WORD_LENGTH) {
         addLetter(key.toUpperCase());
