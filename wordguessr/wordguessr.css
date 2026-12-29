@@ -98,7 +98,7 @@ header h1 {
     box-shadow: none;
 }
 
-.row {
+#board .row {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: 8px;
