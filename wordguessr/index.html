@@ -35,20 +35,20 @@
                         <h2>How to Play</h2>
                         <p style="color: #9db2ce; margin-bottom: 15px;">Guess the word in 6 tries</p>
                         <ul style="padding-left: 20px; color: #6181af; line-height: 1.6;" class="margin-sandwich">
-                            <li>Each guess must be a valid 5 letter word</li>
-                            <li>The color of each tile will change to show you how close your guess was.</li>
+                            <li>Each guess has to be a valid 5 letter word</li>
+                            <li>The color of the letter tile will tell you how close you are</li>
                         </ul>
                         <div class="flex column gap-2 margin-sandwich">
                             <div style="gap: 10px;" class="flex align-center">
-                                <div style="width: 30px; height: 30px; background: var(--correct); border-radius: 4px;"></div>
+                                <div style="width: 30px; height: 30px; background: var(--correct);"></div>
                                 <span>Correct letter, correct spot</span>
                             </div>
                             <div style="gap: 10px;" class="flex align-center">
-                                <div style="width: 30px; height: 30px; background: var(--present); border-radius: 4px;"></div>
+                                <div style="width: 30px; height: 30px; background: var(--present);"></div>
                                 <span>Correct letter, wrong spot</span>
                             </div>
                             <div style="gap: 10px;" class="flex align-center">
-                                <div style="width: 30px; height: 30px; background: var(--absent); border-radius: 4px;"></div>
+                                <div style="width: 30px; height: 30px; background: var(--absent);"></div>
                                 <span>Letter not in the word</span>
                             </div>
                         </div>
@@ -76,9 +76,9 @@
 
                         <div class="btn-container flex column gap-3">
                             <button class="btn-primary" id="play-again-btn" onclick="resetGame()">PLAY AGAIN</button>
-                            <div class="flex justify-between">
+                            <div class="flex justify-between align-center">
                                 <button class="btn-secondary" onclick="closeModal('stats-modal')">CLOSE</button>
-                                <button class="btn-danger" onclick="resetStats()">RESET ALL PROGRESS</button>
+                                <button class="btn-danger" onclick="resetStats()">RESET</button>
                             </div>
                         </div>
                     </div>
