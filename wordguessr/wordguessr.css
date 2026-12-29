@@ -63,11 +63,16 @@
 }
 
 header {
-    width: 25%;
-    margin: 0 auto 0 auto;
     padding: 12px 20px;
     border-bottom: 1px solid var(--header-border);
     flex-shrink: 0;
+}
+
+header,
+#game-container {
+    width: 100%;
+    max-width: 500px;
+    margin-inline: auto;
 }
 
 header h1 {
