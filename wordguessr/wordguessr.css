@@ -1,18 +1,27 @@
 :root {
 
     --bg: #030f16;
-    --text: #a6bac5;
-    --border: #123a47;
-    --absent: #71717a;
-    --present: #eab308;
-    --correct: #22c55e;
     --key-bg: #093147;
+    
+    --text: #a6bac5;
     --key-text: #acade9;
     --tile-text: #7474a7;
+
+    --border: #123a47;
     --tile-border: #123a47;
     --header-border: #123a47;
+    --border-muted: #767996;
+    --border-subtle: #4a4c5f;
+    --border-bright: #aaafd8;
+
+    --present: #eab308;
+    --correct: #22c55e;
+    --absent: #71717a;
+
     --accent: #3b82f6;
     --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+
+    
 }
 
 .padding-sandwich { padding: 15px 0; }
@@ -201,7 +210,7 @@ header h1 {
 .key {
     background-color: transparent;
     color: var(--key-text);
-    border: 1px solid #4a4c5f;
+    border: 1px solid var(--border-subtle);
     border-radius: 1px;
     height: clamp(48px, 7vh 60px);
     flex: 1;
@@ -217,13 +226,13 @@ header h1 {
 
 .key:active,
 .key.pressed {
-    border: 1px solid #aaafd8;
+    border: 1px solid var(--border-bright);
     transform: translateY(2px);
     filter: brightness(0.9);
 }
 
 .key:hover {
-    border: 1px solid #767996;
+    border: 1px solid var(--border-muted);
     font-weight: bold;
     box-shadow: 0 0 3px #414563;
 }
@@ -261,10 +270,10 @@ header h1 {
 }
 
 .toast {
-    background-color: #121213;
+    background-color: #04151f;
+    border: 1px solid var(--border-muted);
     color: white;
     padding: 14px 24px;
-    border-radius: 3px;
     margin-bottom: 10px;
     font-weight: 600;
     font-size: 0.95rem;
@@ -300,6 +309,7 @@ header h1 {
     text-align: center;
     position: relative;
     box-sizing: border-box;
+    border: 1px solid var(--border-muted);
 }
 
 #help-modal .modal-content {
@@ -344,49 +354,56 @@ header h1 {
 }
 
 .btn-primary {
-    background-color: var(--correct);
-    color: white;
-    border: none;
+    background-color: transparent;
+    color: var(--text);
+    border: 1px solid var(--border-muted);
     padding: 14px 24px;
     border-radius: 2px;
     cursor: pointer;
     font-weight: 700;
     font-size: 1rem;
     width: 100%;
-    transition: all 0.2s ease;
-    box-shadow: 0 4px 0px #16a34a;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border 0.1s ease;
+}
+
+.btn-primary:hover {
+    border: 1px solid var(--border-bright);
+    font-weight: 1000;
 }
 
 .btn-primary:active {
     transform: translateY(2px);
-    box-shadow: 0 2px 0px #16a34a;
+    box-shadow: 0 3px 0 var(--border-muted);
 }
 
 .btn-secondary {
     background-color: transparent;
-    border: 1px solid #4a4c5f;
-    color: #4b5563;
+    border: 1px solid var(--border-muted);
+    color: var(--text);
     padding: 10px;
     cursor: pointer;
     font-weight: 600;
     font-size: 0.9rem;
+    transition: all 100ms ease;
 }
 
 .btn-secondary:hover {
-    border: 1px solid #aaafd8;
-    color: #aaafd8;
+    border: 1px solid var(--border-bright);
+    color: var(--border-bright);
+    font-weight: 800;
 }
 
 .btn-danger {
     background-color: transparent;
-    border: 1px solid #4a4c5f;
-    color: #4b5563;
+    border: 1px solid var(--border-muted);
+    color: var(--text);
     padding: 8px;
     cursor: pointer;
     font-weight: 600;
     font-size: 0.75rem;
     margin-top: 15px;
     opacity: 0.8;
+    transition: all 100ms ease;
 }
 
 .btn-danger:hover {
