@@ -122,11 +122,16 @@ nav {
 
 /* homepage */
 
+.content {
+    align-items: stretch;
+}
+
 .game {
     background-color: transparent;
     border: 1px solid var(--border-subtle);
     padding: var(--space-3);
-    width: 18%;
+    width: 18vw;
+    box-sizing: border-box;
     transition: border var(--transition-fast);
     cursor: pointer;
 }
@@ -136,9 +141,12 @@ nav {
     box-shadow: 0 0 18px var(--bg-hover);
 }
 
-.game img {
+.thumbnail {
     width: 100%;
+    aspect-ratio: 1 / 1;
     height: auto;
+    object-fit: cover;
+    display: block;
 }
 
 /* game-specific */
