@@ -15,3 +15,19 @@ const initialCameraPositionX = Math.tan(camera.rotation.y)*Math.sqrt(distance**2
 camera.position.y = initialCameraPositionY;
 camera.position.x = initialCameraPositionX;
 camera.position.z = distance;
+
+const zoom = 2;
+const chickenSize = 15;
+const positionWidth = 42;
+const columns = 17;
+const boardWidth = positionWidth * columns;
+const stepTime = 200;
+
+let lanes;
+let currentLane;
+let currentColumn;
+
+let previousTimestamp;
+let startMoving;
+let moves;
+let stepStartTimestamp;
