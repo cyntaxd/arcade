@@ -67,7 +67,7 @@ const intiialDirLightPositionY = -100;
 dirLight = new THREE.DirectionalLight(0xffffff, 0.6);
 dirLight.position.set(initialDirLightPositionX, intiialDirLightPositionY, 200);
 dirLight.castShadow = true;
-dirLight.targe = chicken;
+dirLight.target = chicken;
 scene.add(dirLight);
 
 dirLight.castShadow.mapSize.width = 2048;
@@ -135,7 +135,7 @@ function Texture(width, height, rects) {
 function Wheel() {
   const wheel = new THREE.Mesh(
     new THREE.BoxBufferGeometry(12*zoom, 33*zoom, 12*zoom),
-    new THREE.MeshLamberMaterial({color: 0x33333, flatShading: true})
+    new THREE.MeshLambertMaterial({color: 0x33333, flatShading: true})
   );
   wheel.position.z = 6*zoom;
   return wheel;
@@ -151,7 +151,7 @@ function Car() {
   )
   main.position.z = 12*zoom;
   main.castShadow = true;
-  main.recieveShadow = true;
+  main.receiveShadow = true;
   car.add(main);
 
   const cabin = new THREE.Mesh(
@@ -168,7 +168,7 @@ function Car() {
   cabin.position.x = 6*zoom;
   cabin.position.z = 25.5*zoom;
   cabin.castShadow = true;
-  cabin.recieveShadow = true;
+  cabin.receiveShadow = true;
   car.add(cabin);
 
   const frontWheel = new Wheel();
@@ -180,14 +180,14 @@ function Car() {
   car.add(backWheel);
 
   car.castShadow = true;
-  car.recieveShadow = true;
+  car.receiveShadow = true;
 
   return car;
 }
 
 function Truck() {
   const truck = new THREE.Group();
-  const color = vehicleColors(Math.floor(Math.random() * vehicleColors.length));
+  const color = vehicleColors[Math.floor(Math.random() * vehicleColors.length)];
   
   const base = new THREE.Mesh(
     new THREE.BoxBufferGeometry(100*zoom, 25*zoom, 5*zoom),
@@ -203,7 +203,7 @@ function Truck() {
   cargo.position.x = 15*zoom;
   cargo.position.z = 30*zoom;
   cargo.castShadow = true;
-  cargo.recieveShadow = true;
+  cargo.receiveShadow = true;
   truck.add(cargo);
 
   const frontWheel = new Wheel();
@@ -230,10 +230,10 @@ function Tree() {
   );
   trunk.position.z = 10*zoom;
   trunk.castShadow = true;
-  trunk.recieveShadow = true;
+  trunk.receiveShadow = true;
   tree.add(trunk);
 
-  height = treeHeights[Math.floor(Math.random()*treeHeights.length)];
+  const height = treeHeights[Math.floor(Math.random()*treeHeights.length)];
 
   const crown = new THREE.Mesh(
     new THREE.BoxBufferGeometry(30*zoom, 30*zoom, height*zoom),
@@ -241,7 +241,7 @@ function Tree() {
   );
   crown.position.z = (height/2+20)*zoom;
   crown.castShadow = true;
-  crown.recieveShadow = true;
+  crown.receiveShadow = true;
   tree.add(crown);
 
   return tree;
