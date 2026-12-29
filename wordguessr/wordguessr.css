@@ -154,7 +154,7 @@ header h1 {
     display: grid;
     grid-template-rows: repeat(3, 1fr);
     gap: 8px;
-    width: 100%;
+    width: 80%;
     padding: 15px 0;
     flex-shrink: 0;
 }
@@ -183,7 +183,8 @@ header h1 {
     transition: background-color 0.2s, transform 0.1s, border 0.3s ease;
 }
 
-.key:active {
+.key:active,
+.key.pressed {
     border: 1px solid #aaafd8;
     transform: translateY(2px);
     filter: brightness(0.9);

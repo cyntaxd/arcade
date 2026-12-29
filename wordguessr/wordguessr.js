@@ -151,6 +151,22 @@ function handleInput(key) {
     }
 }
 
+function getKeyboardButton(key) {
+    if (key === 'BACKSPACE') {
+        key = 'DEL';
+    }
+
+    return document.getElementById(`key-${key}`);
+}
+
+function setKeyboardButtonPressed(key, pressed) {
+    const button = getKeyboardButton(key);
+
+    if (button) {
+        button.classList.toggle('pressed', pressed)
+    }
+}
+
 function addLetter(letter) {
     if (currentGuess.length >= WORD_LENGTH) return;
     const tile = document.getElementById(
@@ -343,8 +359,16 @@ function resetGame() {
 function setupEventListeners() {
     window.addEventListener('keydown', (e) => {
         if (e.ctrlKey || e.metaKey || e.altKey) return;
-        handleInput(e.key.toUpperCase());
-    })
+
+        const key = e.key.toUpperCase();
+
+        setKeyboardButtonPressed(key, true);
+        handleInput(key);
+    });
+
+    window.addEventListener('keyup', (e) => {
+        setKeyboardButtonPressed(e.key.toUpperCase(), false);
+    });
 
     document.getElementById('help-btn').onclick = () => openModal('help-modal');
     document.getElementById('stats-btn').onclick = () => openModal('stats-modal');
