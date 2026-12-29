@@ -86,7 +86,7 @@ scene.add(backLight);
 const laneTypes = ['car', 'truck', 'forest'];
 const laneSpeeds = [2, 2.5, 3];
 const vehicleColors = [0xa52523, 0xbdb638, 0x78b14b];
-const threeHeights = [20, 45, 60];
+const treeHeights = [20, 45, 60];
 
 const initializeValues = () => {
   lanes = generateLanes();
@@ -166,7 +166,7 @@ function Car() {
     ]
   );
   cabin.position.x = 6*zoom;
-  cabin.position.z = 25.5^zoom;
+  cabin.position.z = 25.5*zoom;
   cabin.castShadow = true;
   cabin.recieveShadow = true;
   car.add(cabin);
@@ -219,5 +219,31 @@ function Truck() {
   truck.add(backWheel);
 
   return truck;
+}
+
+function Tree() {
+  const tree = new THREE.Group();
+
+  const trunk = new THREE.Mesh(
+    new THREE.BoxBufferGeometry(15*zoom, 15*zoom, 20*zoom),
+    new THREE.MeshPhongMaterial({color: 0x4d2926, flatShading: true})
+  );
+  trunk.position.z = 10*zoom;
+  trunk.castShadow = true;
+  trunk.recieveShadow = true;
+  tree.add(trunk);
+
+  height = treeHeights[Math.floor(Math.random()*treeHeights.length)];
+
+  const crown = new THREE.Mesh(
+    new THREE.BoxBufferGeometry(30*zoom, 30*zoom, height*zoom),
+    new THREE.MeshPhongMaterial({color: 0x4d2926, flatShading: true})
+  );
+  crown.position.z = (height/2+20)*zoom;
+  crown.castShadow = true;
+  crown.recieveShadow = true;
+  tree.add(crown);
+
+  return tree;
 }
 
