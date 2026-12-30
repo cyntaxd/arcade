@@ -24,49 +24,56 @@
             <button onclick="document.getElementById('CR-stats-modal').classList.toggle('hidden');">stats</button>
         </div>
 
-        <div id="CR-stats-modal"></div>
+        <div class="flex row">
+            <div id="CR-stats-modal" class="hidden">
+                <div class="stats">
+                    <div class="stat-item"><span class="stat-val" id="stat-played">0</span><span class="stat-label">Played</span></div>
+                    <div class="stat-item"><span class="stat-val" id="stat-score">0</span><span class="stat-label">High Score</span></div>
+                </div>    
+            </div>
 
-        <div class="content m-cap">
+            <div class="content m-cap">
 
-            <div id="counter">0</div>
+                <div id="counter">0</div>
 
-            <div id="controls" class="flex align-end justify-center">
-                <div>
-                    <button id="forward">
-                        <svg width="30" height="30" viewBox="0 0 10 10">
-                            <g transform="rotate(0, 5, 5)">
-                                <path d="M5,4 L7, 6 L3,6 L5,4" />
-                            </g>
-                        </svg>
-                    </button>
-                    <button id="left">
-                        <svg width="30" height="30" viewBox="0 0 10 10">
-                            <g transform="rotate(-90, 5, 5)">
-                                <path d="M5,4 L7, 6 L3,6 L5,4" />
-                            </g>
-                        </svg>
-                    </button>
-                    <button id="backward">
-                        <svg width="30" height="30" viewBox="0 0 10 10">
-                            <g transform="rotate(180, 5, 5)">
-                                <path d="M5,4 L7,6 L3,6 L5,4" />
-                            </g>
-                        </svg>
-                    </button>
-                    <button id="right">
-                        <svg width="30" height="30" viewBox="0 0 10 10">
-                            <g transform="rotate(90, 5,5)">
-                                <path d="M5,4 L7,6 L3,6 L5,4" />
-                            </g>
-                        </svg>
-                    </button>
+                <div id="controls" class="flex align-end justify-center">
+                    <div>
+                        <button id="forward">
+                            <svg width="30" height="30" viewBox="0 0 10 10">
+                                <g transform="rotate(0, 5, 5)">
+                                    <path d="M5,4 L7, 6 L3,6 L5,4" />
+                                </g>
+                            </svg>
+                        </button>
+                        <button id="left">
+                            <svg width="30" height="30" viewBox="0 0 10 10">
+                                <g transform="rotate(-90, 5, 5)">
+                                    <path d="M5,4 L7, 6 L3,6 L5,4" />
+                                </g>
+                            </svg>
+                        </button>
+                        <button id="backward">
+                            <svg width="30" height="30" viewBox="0 0 10 10">
+                                <g transform="rotate(180, 5, 5)">
+                                    <path d="M5,4 L7,6 L3,6 L5,4" />
+                                </g>
+                            </svg>
+                        </button>
+                        <button id="right">
+                            <svg width="30" height="30" viewBox="0 0 10 10">
+                                <g transform="rotate(90, 5,5)">
+                                    <path d="M5,4 L7,6 L3,6 L5,4" />
+                                </g>
+                            </svg>
+                        </button>
+                    </div>
                 </div>
-            </div>
 
-            <div id="end" class="flex align-center justify-center">
-                <button id="retry">Retry</button>
-            </div>
+                <div id="end" class="flex align-center justify-center">
+                    <button id="retry">Retry</button>
+                </div>
 
+            </div>
         </div>
         <script src='https://cdnjs.cloudflare.com/ajax/libs/three.js/99/three.min.js'></script>
         <script src="crossyroad.js"></script>
