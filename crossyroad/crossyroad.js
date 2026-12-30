@@ -1,10 +1,10 @@
 const counterDOM = document.getElementById('counter');
 const endDOM = document.getElementById('end');
 
-const scene = new Tree.Scene();
+const scene = new THREE.Scene();
 
 const distance = 500;
-const camera = new Tree.OrthographicCamera( window.innerWidth/-2, window.innerWidth/2, window.innerHeight / 2, window.innerHeight / -2, 0.1, 10000 );
+const camera = new THREE.OrthographicCamera( window.innerWidth/-2, window.innerWidth/2, window.innerHeight / 2, window.innerHeight / -2, 0.1, 10000 );
 
 camera.rotation.x = 50*Math.PI/180;
 camera.rotation.y = 20*Math.PI/100;
@@ -70,8 +70,8 @@ dirLight.castShadow = true;
 dirLight.target = chicken;
 scene.add(dirLight);
 
-dirLight.castShadow.mapSize.width = 2048;
-dirLight.castShadow.mapSize.height = 2048;
+dirLight.shadow.mapSize.width = 2048;
+dirLight.shadow.mapSize.height = 2048;
 let d = 500;
 dirLight.shadow.camera.left = - d;
 dirLight.shadow.camera.right = d;
@@ -109,7 +109,7 @@ const initializeValues = () => {
 
 initializeValues();
 
-const renderer = new Tree.WebGLRenderer({
+const renderer = new THREE.WebGLRenderer({
   alpha: true,
   antialias: true
 });
@@ -295,11 +295,11 @@ function Road() {
 }
 
 function Grass() {
-  const grass = new Tree.Group();
+  const grass = new THREE.Group();
 
-  const createSection = color => new Tree.Mesh(
-    new Tree.BoxBufferGeometry(boardWidth*zoom, positionWidth*zoom, 3*zoom),
-    new Tree.MeshPhongMaterial({color})
+  const createSection = color => new THREE.Mesh(
+    new THREE.BoxBufferGeometry(boardWidth*zoom, positionWidth*zoom, 3*zoom),
+    new THREE.MeshPhongMaterial({color})
   );
 
   const middle = createSection(0xbaf455);
@@ -391,7 +391,7 @@ function Lane(index) {
   }
 }
 
-document.querySelector('retry').addEventListener('click', () => {
+document.getElementById('retry').addEventListener('click', () => {
   lanes.forEach(lane => scene.remove(lane.mesh));
   initializeValues();
   endDOM.style.visibility = 'hidden';
@@ -477,7 +477,7 @@ function animate(timestamp) {
         const positionY = currentLane*positionWidth*zoom + moveDeltaDistance;
         camera.position.y = initialCameraPositionY + positionY;
         dirLight.position.y = intiialDirLightPositionY + positionY;
-        chicken.position.Y = positionY;
+        chicken.position.y = positionY;
 
         chicken.position.z = jumpDeltaDistance;
         break;
@@ -539,10 +539,10 @@ function animate(timestamp) {
   if (lanes[currentLane].type === 'car' || lanes[currentLane].type === 'truck') {
     const chickenMinX = chicken.position.x - chickenSize*zoom/2;
     const chickenMaxX = chicken.position.x + chickenSize*zoom/2;
-    const vechicleLength = { car: 60, truck: 105}[lanes[currentLane].type];
-    lanes[currentLane].vechicles.forEach(vechicle => {
-      const carMinX = vechicle.position.x - vechicleLength*zoom/2;
-      const carMaxX = vechicle.position.x + vechicleLength*zoom/2;
+    const vehicleLength = { car: 60, truck: 105}[lanes[currentLane].type];
+    lanes[currentLane].vehicles.forEach(vehicle => {
+      const carMinX = vehicle.position.x - vehicleLength*zoom/2;
+      const carMaxX = vehicle.position.x + vehicleLength*zoom/2;
       if (chickenMaxX > carMinX && chickenMinX < carMaxX) {
         endDOM.style.visibility = 'visible';
       }
