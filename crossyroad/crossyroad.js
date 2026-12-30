@@ -343,7 +343,7 @@ function Lane(index) {
         this.mesh.add(tree);
         return tree;
       });
-      
+
       break;
     }
     case 'car': {
@@ -379,7 +379,7 @@ function Lane(index) {
           position = Math.floor(Math.random()*columns/3);
         } while (occupiedPositions.has(position))
           occupiedPositions.add(position);
-        vechicle.position.x = (position*positionWidth*3+positionWidth/2)*zoom-boardWidth*zoom/2;
+        vehicle.position.x = (position*positionWidth*3+positionWidth/2)*zoom-boardWidth*zoom/2;
         if(!this.direction) vehicle.rotation.z = Math.PI;
         this.mesh.add(vehicle);
         return vehicle;
