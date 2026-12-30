@@ -253,7 +253,7 @@ function Chicken() {
   const body = new THREE.Mesh(
     new THREE.BoxBufferGeometry(chickenSize*zoom, chickenSize*zoom, 20*zoom),
     new THREE.MeshPhongMaterial({color: 0xffffff, flatShading: true})
-  )
+  );
   body.position.z = 10*zoom;
   body.castShadow = true;
   body.receiveShadow = true;
@@ -269,4 +269,124 @@ function Chicken() {
   chicken.add(rowel);
 
   return chicken;
+}
+
+function Road() {
+  const road = new THREE.Group();
+
+  const createSection = color => new THREE.Mesh(
+    new THREE.PlaneBufferGeometry(boardWidth*zoom, positionWidth*zoom),
+    new THREE.MeshPhongMaterial({color})
+  );
+
+  const middle = createSection(0x454A59);
+  middle.receiveShadow = true;
+  road.add(middle);
+
+  const left = createSection(0x393D49);
+  left.receiveShadow = true;
+  road.add(middle);
+
+  const right = createSection(0x393D49);
+  right.receiveShadow = true;
+  road.add(right);
+
+  return road;
+}
+
+function Grass() {
+  const grass = new THREE.Group();
+
+  const createSection = color => new THREE.Mesh(
+    new THREE.BoxBufferGeometry(boardWidth*zoom, positionWidth*zoom, 3*zoom),
+    new THREE.MeshPhongMaterial({color})
+  );
+
+  const middle = createSection(0xbaf455);
+  middle.receiveShadow = true;
+  grass.add(middle);
+
+  const left = createSection(0x99C846);
+  left.receiveShadow = true;
+  grass.add(left);
+
+  const right = createSection(0x99C846);
+  right.receiveShadow = true;
+  grass.add(right);
+
+  grass.position.z = 1.5*zoom;
+  return grass;
+}
+
+function Lane(index) {
+  this.index = index;
+  this.type = index <= 0 ? 'field' : laneTypes[Math.floor(Math.random()*laneTypes.length)];
+
+  switch(this.type) {
+    case 'field': {
+      this.type = 'field';
+      this.mesh = new Grass()
+      break;
+    }
+    case 'forest': {
+      this.mesh = new Grass();
+
+      this.occupiedPositions = new Set();
+      this.trees = [1, 2, 3, 4].map(() => {
+        const tree = new Tree();
+        let position;
+        do {
+          position = Math.floor(Math.random()*columns);
+        } while (this.occupiedPositions.has(position))
+          this.occupiedPositions.add(position);
+        three.position.x = (position*positionWidth + positionWidth/2)*zoom-boardWidth*zoom/2;
+        this.mesh.add(tree);
+        return tree;
+      });
+      
+      break;
+    }
+    case 'car': {
+      this.mesh = new Road();
+      this.direction = Math.random() >= 0.5;
+
+      const occupiedPositions = new Set();
+      this.vehicles = [1,2,3].map(() => {
+        const vehicle = new Car();
+        let position;
+        do {
+          position = Math.floor(Math.random()*columns/2);
+        } while (occupiedPositions.has(position))
+          occupiedPositions.add(position);
+        vehicle.position.x = (position*positionWidth*2+positionWidth/2)*zoom-boardWidth*zoom/2;
+        if(!this.direction) vehicle.rotation.z = Math.PI;
+        this.mesh.add(vehicle);
+        return vehicle;
+      });
+
+      this.speed = laneSpeeds[Math.floor(Math.random()*laneSpeeds.length)];
+      break;
+    }
+    case 'truck': {
+      this.mesh = new Road();
+      this.direction = Math.random() >= 0.5;
+
+      const occupiedPositions = new Set();
+      this.vehicles = [1,2].map(() => {
+        const vehicle = new Truck();
+        let position;
+        do {
+          position = Math.floor(Math.random()*columns/3);
+        } while (occupiedPositions.has(position))
+          occupiedPositions.add(position);
+        vechicle.position.x = (position*positionWidth*3+positionWidth/2)*zoom-boardWidth*zoom/2;
+        if(!this.direction) vehicle.rotation.z = Math.PI;
+        this.mesh.add(vehicle);
+        return vehicle;
+      });
+
+      this.speed = laneSpeeds[Math.floor(Math.random()*laneSpeeds.length)];
+      break;
+    }
+  }
 }
