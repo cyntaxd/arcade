@@ -191,7 +191,7 @@ function Truck() {
   
   const base = new THREE.Mesh(
     new THREE.BoxBufferGeometry(100*zoom, 25*zoom, 5*zoom),
-    new THREE.MeshLamberMaterial({color: 0xb4c6fc, flatShading: true})
+    new THREE.MeshLambertMaterial({color: 0xb4c6fc, flatShading: true})
   );
   base.position.z = 10*zoom;
   truck.add(base);
@@ -247,3 +247,26 @@ function Tree() {
   return tree;
 }
 
+function Chicken() {
+  const chicken = new THREE.Group();
+  
+  const body = new THREE.Mesh(
+    new THREE.BoxBufferGeometry(chickenSize*zoom, chickenSize*zoom, 20*zoom),
+    new THREE.MeshPhongMaterial({color: 0xffffff, flatShading: true})
+  )
+  body.position.z = 10*zoom;
+  body.castShadow = true;
+  body.receiveShadow = true;
+  chicken.add(body);
+
+  const rowel = new THREE.Mesh(
+    new THREE.BoxBufferGeometry(2*zoom, 4*zoom, 2*zoom),
+    new THREE.MeshLambertMaterial({color: 0xF0619A, flatShading: true})
+  );
+  rowel.position.z = 21*zoom;
+  rowel.castShadow = true;
+  rowel.receiveShadow = true;
+  chicken.add(rowel);
+
+  return chicken;
+}
