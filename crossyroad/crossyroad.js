@@ -63,9 +63,9 @@ hemiLight = new THREE.HemisphereLight(0xffffff, 0xffffff, 0.6);
 scene.add(hemiLight);
 
 const initialDirLightPositionX = -100;
-const intiialDirLightPositionY = -100;
+const initialDirLightPositionY = -100;
 dirLight = new THREE.DirectionalLight(0xffffff, 0.6);
-dirLight.position.set(initialDirLightPositionX, intiialDirLightPositionY, 200);
+dirLight.position.set(initialDirLightPositionX, initialDirLightPositionY, 200);
 dirLight.castShadow = true;
 dirLight.target = chicken;
 scene.add(dirLight);
@@ -98,13 +98,13 @@ const initializeValues = () => {
   
   startMoving = false;
   moves = [];
-  stepStartTimestamp;
+  stepStartTimestamp = null;
 
   chicken.position.x = 0;
   chicken.position.y = 0;
 
   dirLight.position.x = initialDirLightPositionX;
-  dirLight.position.y = intiialDirLightPositionY;
+  dirLight.position.y = initialDirLightPositionY;
 }
 
 initializeValues();
@@ -423,9 +423,9 @@ function move(direction) {
   }, {lane: currentLane, column: currentColumn})
 
   if (direction === 'forward') {
+    addLane();
     if(lanes[finalPositions.lane+1].type === 'forest' && lanes[finalPositions.lane+1].occupiedPositions.has(finalPositions.column)) return;
     if(!stepStartTimestamp) startMoving = true;
-    addLane();
   } else if (direction === 'backward') {
     if(finalPositions.lane === 0) return;
     if(lanes[finalPositions.lane-1].type === 'forest' && lanes[finalPositions.lane-1].occupiedPositions.has(finalPositions.column)) return;
@@ -476,14 +476,14 @@ function animate(timestamp) {
       case 'forward': {
         const positionY = currentLane*positionWidth*zoom + moveDeltaDistance;
         camera.position.y = initialCameraPositionY + positionY;
-        dirLight.position.y = intiialDirLightPositionY + positionY;
+        dirLight.position.y = initialDirLightPositionY + positionY;
         chicken.position.y = positionY;
 
         chicken.position.z = jumpDeltaDistance;
         break;
       }
       case 'backward': {
-        positionY = currentLane*positionWidth*zoom - moveDeltaDistance;
+        const positionY = currentLane*positionWidth*zoom - moveDeltaDistance;
         camera.position.y = initialCameraPositionY + positionY;
         dirLight.position.y = initialDirLightPositionY + positionY;
         chicken.position.y = positionY;
