@@ -3,6 +3,42 @@
 const counterDOM = document.getElementById('counter');
 const endDOM = document.getElementById('end');
 
+const statsKey = 'crossyroad-stats';
+let stats = { played: 0, topScore: 0 };
+
+const topScoreDOM = document.getElementById('top-score');
+
+function loadStats() {
+  try {
+    const savedStats = JSON.parse(localStorage.getItem(statsKey));
+
+    if (savedStats) {
+      stats.played = Number(savedStats.played) || 0;
+      stats.topScore = Number(savedStats.topScore) || 0;
+    }
+  } catch {
+    localStorage.removeItem(statsKey);
+  }
+}
+
+function saveStats() {
+  localStorage.setItem(statsKey, JSON.stringify(stats));
+}
+
+function countPlayedGame() {
+  stats.played++;
+  saveStats();
+}
+
+function updateTopScore() {
+  if (currentLane > stats.topScore) {
+    stats.topScore = currentLane;
+    saveStats();
+  }
+}
+
+loadStats();
+
 const scene = new THREE.Scene();
 
 const distance = 500;
@@ -448,6 +484,9 @@ function move(direction) {
     addLane();
     if(lanes[finalPositions.lane+1].type === 'forest' && lanes[finalPositions.lane+1].occupiedPositions.has(finalPositions.column)) return;
     if(!stepStartTimestamp) startMoving = true;
+    currentLane++;
+    counterDOM.textContent = currentLane;
+    updateTopScore();
   } else if (direction === 'backward') {
     if(finalPositions.lane === 0) return;
     if(lanes[finalPositions.lane-1].type === 'forest' && lanes[finalPositions.lane-1].occupiedPositions.has(finalPositions.column)) return;
@@ -571,8 +610,11 @@ function animate(timestamp) {
       const carMinX = vehicle.position.x - vehicleLength*zoom/2;
       const carMaxX = vehicle.position.x + vehicleLength*zoom/2;
       if (chickenMaxX > carMinX && chickenMinX < carMaxX) {
-        isGameOver = true;
-        endDOM.style.visibility = 'visible';
+        if (!isGameOver) {
+          isGameOver = true;
+          countPlayedGame();
+          endDOM.style.visibility = 'visible';
+        }
       }
     });
   }
