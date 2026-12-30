@@ -78,6 +78,15 @@ const columns = 17;
 const boardWidth = positionWidth * columns;
 const stepTime = 200;
 
+const worldGround = new THREE.Mesh(
+  new THREE.PlaneBufferGeometry(boardWidth * zoom * 5, positionWidth * zoom * 100),
+  new THREE.MeshPhongMaterial({ color: 0x99C846 })
+);
+
+worldGround.position.z = -3 * zoom;
+worldGround.receiveShadow = true;
+scene.add(worldGround);
+
 let lanes;
 let currentLane;
 let currentColumn;
@@ -279,6 +288,16 @@ function Truck() {
   cargo.receiveShadow = true;
   truck.add(cargo);
 
+  const cabin = new THREE.Mesh(
+    new THREE.BoxBufferGeometry(25*zoom, 35*zoom, 30*zoom),
+    new THREE.MeshPhongMaterial({color, flatShading: true})
+  );
+  cabin.position.x = -35*zoom;
+  cabin.position.z = 25*zoom;
+  cabin.castShadow = true;
+  cabin.receiveShadow = true;
+  truck.add(cabin);
+
   const frontWheel = new Wheel();
   frontWheel.position.x = -38*zoom;
   truck.add(frontWheel);
@@ -356,14 +375,6 @@ function Road() {
   middle.receiveShadow = true;
   road.add(middle);
 
-  const left = createSection(0x393D49);
-  left.receiveShadow = true;
-  road.add(middle);
-
-  const right = createSection(0x393D49);
-  right.receiveShadow = true;
-  road.add(right);
-
   return road;
 }
 
@@ -378,14 +389,6 @@ function Grass() {
   const middle = createSection(0xbaf455);
   middle.receiveShadow = true;
   grass.add(middle);
-
-  const left = createSection(0x99C846);
-  left.receiveShadow = true;
-  grass.add(left);
-
-  const right = createSection(0x99C846);
-  right.receiveShadow = true;
-  grass.add(right);
 
   grass.position.z = 1.5*zoom;
   return grass;
