@@ -123,9 +123,9 @@ function Texture(width, height, rects) {
   canvas.width = width;
   canvas.height = height;
   const context = canvas.getContext('2d');
-  context.fillStyle = "#ffffff";
+  context.fillStyle = '#ffffff';
   context.fillRect(0, 0, width, height);
-  context.fillStyle = "rgba(0,0,0,0.6)";
+  context.fillStyle = 'rgba(0,0,0,0.6)';
   rects.forEach(rect => {
     context.fillRect(rect.x, rect.y, rect.w, rect.h);
   });
@@ -391,26 +391,53 @@ function Lane(index) {
   }
 }
 
-document.querySelector('retry').addEventListener("click", () => {
+document.querySelector('retry').addEventListener('click', () => {
   lanes.forEach(lane => scene.remove(lane.mesh));
   initializeValues();
   endDOM.style.visibility = 'hidden';
 });
 
-document.getElementById('forward').addEventListener("click", () => move('forward'));
-document.getElementById('backward').addEventListener("click", () => move('backward'));
-document.getElementById('left').addEventListener("click", () => move('left'));
-document.getElementById('right').addEventListener("click", () => move('right'));
+document.getElementById('forward').addEventListener('click', () => move('forward'));
+document.getElementById('backward').addEventListener('click', () => move('backward'));
+document.getElementById('left').addEventListener('click', () => move('left'));
+document.getElementById('right').addEventListener('click', () => move('right'));
 
-window.addEventListener("keydown", e => {
-  if (e.code === "ArrowUp" || e.code === "KeyW") {
+window.addEventListener('keydown', event => {
+  if (event.code === 'ArrowUp' || event.code === 'KeyW') {
     move('forward');
-  } else if (e.code === "ArrowDown" || e.code === "KeyS") {
+  } else if (event.code === 'ArrowDown' || event.code === 'KeyS') {
     move('backward');
-  } else if (e.code === "ArrowLeft" || e.code === "KeyA") {
+  } else if (event.code === 'ArrowLeft' || event.code === 'KeyA') {
     move('left');
-  } else if (e.code === "ArrowRight" || e.code === "KeyD") {
+  } else if (event.code === 'ArrowRight' || event.code === 'KeyD') {
     move('right');
   }
 });
 
+function move(direction) {
+  const finalPositions = moves.reduce((position, move) => {
+    if (move === 'forward') return {lane: position.lane+1, column: position.column};
+    if (move === 'backward') return {lane: position.lane-1, column: position.column};
+    if (move === 'left') return {lane: position.lane, column: position.column-1};
+    if (move === 'right') return {lane: position.lane, column: position.column+1};
+  }, {lane: currentLane, column: currentColumn})
+
+  if (direction === 'forward') {
+    if(lanes[finalPositions.lane+1].type === 'forest' && lanes[finalPositions.lane+1].occupiedPositions.has(finalPositions.column)) return;
+    if(!stepStartTimestamp) startMoving = true;
+    addLane();
+  } else if (direction === 'backward') {
+    if(finalPositions.lane === 0) return;
+    if(lanes[finalPositions.lane-1].type === 'forest' && lanes[finalPositions.lane-1].occupiedPositions.has(finalPositions.column)) return;
+    if(!stepStartTimestamp) startMoving = true;
+  } else if (direction === 'left') {
+    if(finalPositions.column === 0) return;
+    if(lanes[finalPositions.lane].type === 'forest' && lanes[finalPositions.lane].occupiedPositions.has(finalPositions.column-1)) return;
+    if(!stepStartTimestamp) startMoving = true;
+  } else if (direction === 'right') {
+    if(finalPositions.column === columns - 1 ) return;
+    if(lanes[finalPositions.lane].type === 'forest' && lanes[finalPositions.lane].occupiedPositions.has(finalPositions.column+1)) return;
+    if(!stepStartTimestamp) startMoving = true;
+  }
+  moves.push(direction);
+}
