@@ -1,3 +1,5 @@
+/* https://www.codewithfaraz.com/content/158/create-a-crossy-road-game-clone-with-html-css-and-javascript */
+
 const counterDOM = document.getElementById('counter');
 const endDOM = document.getElementById('end');
 
