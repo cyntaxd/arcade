@@ -118,8 +118,23 @@ const renderer = new THREE.WebGLRenderer({
 });
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-renderer.setSize(window.innerWidth, window.innerHeight);
-document.body.appendChild(renderer.domElement);
+
+const gameContent = document.querySelector('.content');
+const resizeGame = () => {
+  const width = gameContent.clientWidth;
+  const height = gameContent.clientHeight;
+
+  renderer.setSize(width, height);
+  camera.left = width / -2;
+  camera.right = width / 2;
+  camera.top = height / 2;
+  camera.bottom = height / -2;
+  camera.updateProjectionMatrix();
+};
+
+gameContent.appendChild(renderer.domElement);
+resizeGame();
+window.addEventListener('resize', resizeGame);
 
 function Texture(width, height, rects) {
   const canvas = document.createElement('canvas');

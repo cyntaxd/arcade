@@ -1,13 +1,30 @@
 @import url('https://fonts.googleapis.com/css?family=Press+Start+2P');
 
 .content {
-    margin: 0;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+    width: min(70vw, 900px);
+    height: min(90vh, 900px);
+    overflow: hidden;
     font-family: 'Press Start 2P', cursive;
     font-size: 2em;
     color: white;
 }
 
-button {
+.content canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+#counter,
+#controls,
+#end {
+    z-index: 10;
+}
+
+.content button {
     outline: none;
     cursor: pointer;
     border: none;
