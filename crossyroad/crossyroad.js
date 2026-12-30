@@ -7,8 +7,8 @@ const distance = 500;
 const camera = new THREE.OrthographicCamera( window.innerWidth/-2, window.innerWidth/2, window.innerHeight / 2, window.innerHeight / -2, 0.1, 10000 );
 
 camera.rotation.x = 50*Math.PI/180;
-camera.rotation.y = 20*Math.PI/100;
-camera.rotation.z = 10*Math.PI/100;
+camera.rotation.y = 20*Math.PI/180;
+camera.rotation.z = 10*Math.PI/180;
 
 const initialCameraPositionY = -Math.tan(camera.rotation.x)*distance;
 const initialCameraPositionX = Math.tan(camera.rotation.y)*Math.sqrt(distance**2 + initialCameraPositionY**2);
@@ -31,6 +31,7 @@ let previousTimestamp;
 let startMoving;
 let moves;
 let stepStartTimestamp;
+let isGameOver;
 
 const carFrontTexture = new Texture(40,80,[{x: 0, y: 10, w: 30, h: 60}]);
 const carBackTexture = new Texture(40,80,[{x: 10, y: 10, w: 30, h: 60}]);
@@ -99,9 +100,11 @@ const initializeValues = () => {
   startMoving = false;
   moves = [];
   stepStartTimestamp = null;
+  isGameOver = false;
 
   chicken.position.x = 0;
   chicken.position.y = 0;
+  chicken.position.z = 0;
 
   dirLight.position.x = initialDirLightPositionX;
   dirLight.position.y = initialDirLightPositionY;
@@ -237,7 +240,7 @@ function Tree() {
 
   const crown = new THREE.Mesh(
     new THREE.BoxBufferGeometry(30*zoom, 30*zoom, height*zoom),
-    new THREE.MeshPhongMaterial({color: 0x4d2926, flatShading: true})
+    new THREE.MeshPhongMaterial({color: 0x4D8B31, flatShading: true})
   );
   crown.position.z = (height/2+20)*zoom;
   crown.castShadow = true;
@@ -415,6 +418,8 @@ window.addEventListener('keydown', event => {
 });
 
 function move(direction) {
+  if (isGameOver) return;
+
   const finalPositions = moves.reduce((position, move) => {
     if (move === 'forward') return {lane: position.lane+1, column: position.column};
     if (move === 'backward') return {lane: position.lane-1, column: position.column};
@@ -444,6 +449,11 @@ function move(direction) {
 
 function animate(timestamp) {
   requestAnimationFrame(animate);
+
+  if (isGameOver) {
+    renderer.render(scene, camera);
+    return;
+  }
 
   if(!previousTimestamp) previousTimestamp = timestamp;
     const delta = timestamp -previousTimestamp;
@@ -544,6 +554,7 @@ function animate(timestamp) {
       const carMinX = vehicle.position.x - vehicleLength*zoom/2;
       const carMaxX = vehicle.position.x + vehicleLength*zoom/2;
       if (chickenMaxX > carMinX && chickenMinX < carMaxX) {
+        isGameOver = true;
         endDOM.style.visibility = 'visible';
       }
     });
