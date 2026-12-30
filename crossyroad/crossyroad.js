@@ -441,3 +441,114 @@ function move(direction) {
   }
   moves.push(direction);
 }
+
+function animate(timestamp) {
+  requestAnimationFrame(animate);
+
+  if(!previousTimestamp) previousTimestamp = timestamp;
+    const delta = timestamp -previousTimestamp;
+    previousTimestamp = timestamp;
+
+  lanes.forEach(lane => {
+    if(lane.type === 'car' || lane.type === 'truck') {
+      const aBitBeforeTheBeginingOfLane = -boardWidth*zoom/2 - positionWidth*2*zoom;
+      const aBitAfterTheEndOFLane = boardWidth*zoom/2 + positionWidth*2*zoom;
+      lane.vehicles.forEach(vehicle => {
+        if (lane.direction) {
+          vehicle.position.x = vehicle.position.x < aBitBeforeTheBeginingOfLane ? aBitAfterTheEndOFLane : vehicle.position.x -= lane.speed/16*delta;
+        } else {
+          vehicle.position.x = vehicle.position.x > aBitAfterTheEndOFLane ? aBitBeforeTheBeginingOfLane : vehicle.position.x += lane.speed/16*delta;
+        }
+      });
+    }
+  });
+
+  if (startMoving) {
+    stepStartTimestamp = timestamp;
+    startMoving = false;
+  }
+
+  if (stepStartTimestamp) {
+    const moveDeltaTime = timestamp - stepStartTimestamp;
+    const moveDeltaDistance = Math.min(moveDeltaTime/stepTime,1)*positionWidth*zoom;
+    const jumpDeltaDistance = Math.sin(Math.min(moveDeltaTime/stepTime,1)*Math.PI)*8*zoom;
+    switch (moves[0]) {
+      case 'forward': {
+        const positionY = currentLane*positionWidth*zoom + moveDeltaDistance;
+        camera.position.y = initialCameraPositionY + positionY;
+        dirLight.position.y = intiialDirLightPositionY + positionY;
+        chicken.position.Y = positionY;
+
+        chicken.position.z = jumpDeltaDistance;
+        break;
+      }
+      case 'backward': {
+        positionY = currentLane*positionWidth*zoom - moveDeltaDistance;
+        camera.position.y = initialCameraPositionY + positionY;
+        dirLight.position.y = initialDirLightPositionY + positionY;
+        chicken.position.y = positionY;
+
+        chicken.position.z = jumpDeltaDistance;
+        break;
+      }
+      case 'left': {
+        const positionX = (currentColumn*positionWidth+positionWidth/2)*zoom -boardWidth*zoom/2 - moveDeltaDistance;
+        camera.position.x = initialCameraPositionX + positionX;
+        dirLight.position.x = initialDirLightPositionX + positionX;
+        chicken.position.x = positionX;
+        chicken.position.z = jumpDeltaDistance;
+        break;
+      }
+      case 'right': {
+        const positionX = (currentColumn*positionWidth+positionWidth/2)*zoom -boardWidth*zoom/2 + moveDeltaDistance;
+        camera.position.x = initialCameraPositionX + positionX;
+        dirLight.position.x = initialDirLightPositionX + positionX;
+        chicken.position.x = positionX;
+
+        chicken.position.z = jumpDeltaDistance;
+        break;
+      }
+    }
+
+    if (moveDeltaTime > stepTime) {
+      switch (moves[0]) {
+        case 'forward': {
+          currentLane++;
+          counterDOM.innerHTML = currentLane;
+          break;
+        }
+        case 'backward': {
+          currentLane--;
+          counterDOM.innerHTML = currentLane;
+          break;
+        }
+        case 'left': {
+          currentColumn--;
+          break;
+        }
+        case 'right': {
+          currentColumn++;
+          break;
+        }
+      }
+      moves.shift();
+      stepStartTimestamp = moves.length === 0 ? null : timestamp;    
+    }
+  }
+
+  if (lanes[currentLane].type === 'car' || lanes[currentLane].type === 'truck') {
+    const chickenMinX = chicken.position.x - chickenSize*zoom/2;
+    const chickenMaxX = chicken.position.x + chickenSize*zoom/2;
+    const vechicleLength = { car: 60, truck: 105}[lanes[currentLane].type];
+    lanes[currentLane].vechicles.forEach(vechicle => {
+      const carMinX = vechicle.position.x - vechicleLength*zoom/2;
+      const carMaxX = vechicle.position.x + vechicleLength*zoom/2;
+      if (chickenMaxX > carMinX && chickenMinX < carMaxX) {
+        endDOM.style.visibility = 'visible';
+      }
+    });
+  }
+  renderer.render( scene, camera );
+}
+
+requestAnimationFrame( animate );
