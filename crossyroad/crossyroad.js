@@ -6,7 +6,8 @@ const endDOM = document.getElementById('end');
 const statsKey = 'crossyroad-stats';
 let stats = { played: 0, topScore: 0 };
 
-const topScoreDOM = document.getElementById('top-score');
+const playedDOM = document.getElementById('stat-played');
+const highScoreDOM = document.getElementById('stat-score');
 
 function loadStats() {
   try {
@@ -19,10 +20,12 @@ function loadStats() {
   } catch {
     localStorage.removeItem(statsKey);
   }
+  updateStatsDisplay();
 }
 
 function saveStats() {
   localStorage.setItem(statsKey, JSON.stringify(stats));
+  updateStatsDisplay();
 }
 
 function countPlayedGame() {
@@ -35,6 +38,20 @@ function updateTopScore() {
     stats.topScore = currentLane;
     saveStats();
   }
+}
+
+function updateStatsDisplay() {
+  playedDOM.textContent = stats.played;
+  highScoreDOM.textContent = stats.topScore;
+}
+
+function resetStats() {
+  if (!confirm('Reset your Crossy Road statistics?')) return;
+
+  stats.played = 0;
+  stats.topScore = 0;
+  saveStats();
+  updateStatsDisplay();
 }
 
 loadStats();
@@ -484,9 +501,6 @@ function move(direction) {
     addLane();
     if(lanes[finalPositions.lane+1].type === 'forest' && lanes[finalPositions.lane+1].occupiedPositions.has(finalPositions.column)) return;
     if(!stepStartTimestamp) startMoving = true;
-    currentLane++;
-    counterDOM.textContent = currentLane;
-    updateTopScore();
   } else if (direction === 'backward') {
     if(finalPositions.lane === 0) return;
     if(lanes[finalPositions.lane-1].type === 'forest' && lanes[finalPositions.lane-1].occupiedPositions.has(finalPositions.column)) return;
@@ -581,6 +595,7 @@ function animate(timestamp) {
         case 'forward': {
           currentLane++;
           counterDOM.innerHTML = currentLane;
+          updateTopScore();
           break;
         }
         case 'backward': {
