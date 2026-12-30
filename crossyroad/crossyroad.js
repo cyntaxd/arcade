@@ -548,7 +548,7 @@ function animate(timestamp) {
       }
     });
   }
-  renderer.render( scene, camera );
+  renderer.render(scene, camera);
 }
 
-requestAnimationFrame( animate );
+requestAnimationFrame(animate);
