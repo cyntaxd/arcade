@@ -1,10 +1,10 @@
 const counterDOM = document.getElementById('counter');
 const endDOM = document.getElementById('end');
 
-const scene = new THREE.Scene();
+const scene = new Tree.Scene();
 
 const distance = 500;
-const camera = new THREE.OrthographicCamera( window.innerWidth/-2, window.innerWidth/2, window.innerHeight / 2, window.innerHeight / -2, 0.1, 10000 );
+const camera = new Tree.OrthographicCamera( window.innerWidth/-2, window.innerWidth/2, window.innerHeight / 2, window.innerHeight / -2, 0.1, 10000 );
 
 camera.rotation.x = 50*Math.PI/180;
 camera.rotation.y = 20*Math.PI/100;
@@ -109,7 +109,7 @@ const initializeValues = () => {
 
 initializeValues();
 
-const renderer = new THREE.WebGLRenderer({
+const renderer = new Tree.WebGLRenderer({
   alpha: true,
   antialias: true
 });
@@ -295,11 +295,11 @@ function Road() {
 }
 
 function Grass() {
-  const grass = new THREE.Group();
+  const grass = new Tree.Group();
 
-  const createSection = color => new THREE.Mesh(
-    new THREE.BoxBufferGeometry(boardWidth*zoom, positionWidth*zoom, 3*zoom),
-    new THREE.MeshPhongMaterial({color})
+  const createSection = color => new Tree.Mesh(
+    new Tree.BoxBufferGeometry(boardWidth*zoom, positionWidth*zoom, 3*zoom),
+    new Tree.MeshPhongMaterial({color})
   );
 
   const middle = createSection(0xbaf455);
@@ -339,7 +339,7 @@ function Lane(index) {
           position = Math.floor(Math.random()*columns);
         } while (this.occupiedPositions.has(position))
           this.occupiedPositions.add(position);
-        three.position.x = (position*positionWidth + positionWidth/2)*zoom-boardWidth*zoom/2;
+        tree.position.x = (position*positionWidth + positionWidth/2)*zoom-boardWidth*zoom/2;
         this.mesh.add(tree);
         return tree;
       });
@@ -390,3 +390,27 @@ function Lane(index) {
     }
   }
 }
+
+document.querySelector('retry').addEventListener("click", () => {
+  lanes.forEach(lane => scene.remove(lane.mesh));
+  initializeValues();
+  endDOM.style.visibility = 'hidden';
+});
+
+document.getElementById('forward').addEventListener("click", () => move('forward'));
+document.getElementById('backward').addEventListener("click", () => move('backward'));
+document.getElementById('left').addEventListener("click", () => move('left'));
+document.getElementById('right').addEventListener("click", () => move('right'));
+
+window.addEventListener("keydown", e => {
+  if (e.code === "ArrowUp" || e.code === "KeyW") {
+    move('forward');
+  } else if (e.code === "ArrowDown" || e.code === "KeyS") {
+    move('backward');
+  } else if (e.code === "ArrowLeft" || e.code === "KeyA") {
+    move('left');
+  } else if (e.code === "ArrowRight" || e.code === "KeyD") {
+    move('right');
+  }
+});
+
