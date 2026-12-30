@@ -26,10 +26,15 @@
 
         <div class="flex row">
             <div id="CR-stats-modal" class="hidden">
-                <div class="stats">
+                <h2>your statistics</h2>
+                <div class="stats flex row">
                     <div class="stat-item"><span class="stat-val" id="stat-played">0</span><span class="stat-label">Played</span></div>
                     <div class="stat-item"><span class="stat-val" id="stat-score">0</span><span class="stat-label">High Score</span></div>
-                </div>    
+                </div>
+                <div class="flex column gap-2">
+                    <button onclick="document.getElementById('CR-stats-modal').classList.toggle('hidden');">Close</button>
+                    <button onclick="resetStats()">RESET</button>
+                </div>
             </div>
 
             <div class="content m-cap">
