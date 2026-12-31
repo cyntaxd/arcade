@@ -308,3 +308,124 @@ html {
 #grid .cell.mousedown {
     border: none;
 }
+
+#leaderboard {
+    margin-top: 20px;
+    text-align: center;
+}
+
+#leaderboard h4 {
+    margin: 0 0 10px;
+}
+
+#leaderboard ul {
+    margin: 0;
+    padding: 10px;
+    display: inline-block;
+    background-color: rgba(209, 209, 209, 0.5);
+}
+
+#leaderboard ul li {
+    padding: 2px;
+    list-style: none;
+}
+
+#leaderboard ul li span {
+    font-weight: 900;
+    text-transform: capitalize;
+}
+
+#leaderboard ul li.highlight {
+    background-color: #fef178;
+}
+
+#leaderboard button {
+    border: none;
+    outline: none;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+    -webkit-appearance: none;
+       -moz-appearance: none;
+            appearance: none;
+    background: none;
+    text-decoration: underline;
+}
+
+.cell.white {
+    color: #fff;
+}
+
+.cell.gray-light {
+    color: #efefef;
+}
+
+.cell.gray-mid {
+  color: #e3e3e3;
+}
+
+.cell.gray {
+  color: #d1d1d1;
+}
+
+.cell.gray-dark {
+  color: #808080;
+}
+
+.cell.black {
+  color: #333;
+}
+
+.cell.red {
+  color: #ec433c;
+}
+
+.cell.maroon {
+  color: #a6070f;
+}
+
+.cell.purple {
+  color: #a42887;
+}
+
+.cell.yellow {
+  color: #d7af42;
+}
+
+.cell.yellow-light {
+  color: #fef178;
+}
+
+.cell.blue {
+  color: #2a48ec;
+}
+
+.cell.blue-dark {
+  color: #233db7;
+}
+
+.cell.green {
+  color: #2bb13d;
+}
+
+.cell.turquoise {
+  color: #28907d;
+}
+
+#devbox {
+  top: 10px;
+  right: 10px;
+  position: fixed;
+  text-align: left;
+  max-width: 300px;
+  color: #fff;
+  background-color: #333;
+}
+#devbox p {
+  margin: 0;
+  font-size: 12px;
+  padding: 10px 20px;
+}
+#devbox p + p {
+  padding-top: 5px;
+}
