@@ -160,6 +160,28 @@ nav {
     display: block;
 }
 
+.compact {
+  margin-top: var(--space-2);
+  margin-bottom: 0;
+}
+
+.tag {
+    margin: 0.3rem;
+    padding: 0.2rem 0.35rem;
+    border-radius: 0.2rem;
+    font-size: 70%;
+}
+
+.desktop-tag {
+    border: 1px solid rgb(1, 93, 199);
+    background-color: rgba(0, 119, 255, 0.15);
+}
+
+.mobile-tag {
+    border: 1px solid rgb(128, 51, 0);
+    background-color: rgba(255, 123, 0, 0.15);
+}
+
 /* game-specific */
 
 #board {
