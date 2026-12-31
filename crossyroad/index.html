@@ -20,20 +20,22 @@
 
         <div class="m-cap flex column">
             <h1>crossyroad</h1>
-            <p>an iconic yet simple game of getting the chicken to the other side. control with wasd, arrow keys or the button controls</p>
-            <button onclick="document.getElementById('CR-stats-modal').classList.toggle('hidden');">stats</button>
+            <div class="flex column gap-3">
+                <p>an iconic yet simple game of getting the chicken to the other side. control with wasd, arrow keys or the button controls</p>
+                <button onclick="document.getElementById('CR-stats-modal').classList.toggle('hidden');">stats</button>
+            </div>
         </div>
 
-        <div class="flex row m-cap">
-            <div id="CR-stats-modal" class="hidden">
+        <div class="flex row m-cap game-layout">
+            <div id="CR-stats-modal" class="flex column gap-3 hidden">
                 <h2>your statistics</h2>
-                <div class="stats flex row">
-                    <div class="stat-item"><span class="stat-val" id="stat-played">0</span><span class="stat-label">Played</span></div>
-                    <div class="stat-item"><span class="stat-val" id="stat-score">0</span><span class="stat-label">High Score</span></div>
+                <div class="stats flex row justify-center gap-5">
+                    <div class="stat-item flex column gap-2"><span class="stat-val " id="stat-played">0</span><span class="stat-label">Played</span></div>
+                    <div class="stat-item flex column gap-2"><span class="stat-val" id="stat-score">0</span><span class="stat-label">High Score</span></div>
                 </div>
                 <div class="flex column gap-2">
-                    <button onclick="document.getElementById('CR-stats-modal').classList.toggle('hidden');">Close</button>
-                    <button onclick="resetStats()">RESET</button>
+                    <button onclick="document.getElementById('CR-stats-modal').classList.toggle('hidden');" id="close">Close</button>
+                    <button onclick="resetStats()" id="reset">RESET</button>
                 </div>
             </div>
 
