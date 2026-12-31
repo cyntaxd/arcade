@@ -149,3 +149,162 @@ html {
 #scoreboard .counter:last-of-type {
   margin-left: 20px;
 }
+
+#grid {
+    margin: 0 auto;
+    position: relative;
+    display: inline-block;
+}
+
+#grid ::-moz-selection {
+    background-color: transparent;
+}
+
+#grid ::selection {
+    background-color: transparent;
+}
+
+#grid.disabled .cell {
+    pointer-events: none;
+}
+
+#grid.disabled .status-indicator {
+    top: 50%;
+    left: 50%;
+    z-index: 11;
+    width: 8vw;
+    height: 8vh;
+    font-size: 4vw;
+    cursor: pointer;
+    line-height: 8vw;
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: auto;
+    background-color: #d1d1d1;
+    transform: translate(-50%, -50%);
+    border: 1px solid rgba(51, 51, 51, 0.25);
+}
+
+#grid.disabled .status-indicator::after {
+    content: "";
+}
+
+#grid.disabled.win .status-indicator::after {
+  content: ":D";
+}
+
+#grid.disabled.lose .status-indicator::after {
+    content: "D:";
+}
+
+#grid .row {
+    display: flex;
+}
+
+#grid .cell {
+    cursor: pointer;
+    width: 24px;
+    height: 24px;
+    position: relative;
+    background-color: #d1d1d1;
+    border: 3px bold;
+    border-color: white #9e9e9e #9e9e9e white;
+}
+
+#grid .cell i {
+    left: 0;
+    bottom: 0;
+    margin: 0;
+    width: 100%;
+    font-size: 14px;
+    font-weight: 700;
+    font-style: normal;
+    position: absolute;
+    line-height: 24px;
+}
+
+#grid .cell::before {
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    content: "";
+    position: absolute;
+    background-color: #d1d1d1;
+}
+
+#grid .cell::after {
+    top: 50%;
+    left: 50%;
+    content: "";
+    position: absolute;
+    transform: translate(-50%, -50%);
+}
+
+#grid .cell:hover::before {
+  background-color: #ebebeb;
+}
+
+#grid .cell.revealed {
+  border: 1px solid #b8b8b8;
+}
+
+#grid .cell.revealed::before {
+  display: none;
+}
+
+#grid .cell.revealed .flag {
+  display: none;
+}
+
+#grid .cell .flag {
+    top: 50%;
+    left: 50%;
+    z-index: 1;
+    width: 10px;
+    height: 4px;
+    position: absolute;
+    border-style: solid;
+    border-width: 4px 0 4px 10px;
+    border-color: transparent transparent transparent #ec433c;
+    transform: translate(-50%, -50%);
+}
+
+#grid .cell.maybe .flag {
+    border-color: transparent transparent transparent #d7af42;
+}
+
+#grid .cell.mine {
+    background-color: #ec433c;
+}
+
+#grid .cell.mine::after {
+    border-radius: 50%;
+    width: 12px;
+    height: 12px;
+    background-color: #333;
+}
+
+#grid .cell.incorrect .flag::before, #grid .cell.incorrect .flag::after {
+    top: 50%;
+    z-index: 1;
+    left: -13px;
+    height: 2px;
+    width: 16px;
+    content: "";
+    position: absolute;
+    background-color: black;
+}
+
+#grid .cell.incorrect .flag::before {
+    transform: rotate(-45deg);
+}
+
+#grid .cell.incorrect .flag::after {
+    transform: rotate(45deg);
+}
+
+#grid .cell.mousedown {
+    border: none;
+}
