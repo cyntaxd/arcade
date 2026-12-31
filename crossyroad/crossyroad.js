@@ -289,11 +289,18 @@ function Truck() {
   truck.add(cargo);
 
   const cabin = new THREE.Mesh(
-    new THREE.BoxBufferGeometry(25*zoom, 35*zoom, 30*zoom),
-    new THREE.MeshPhongMaterial({color, flatShading: true})
+    new THREE.BoxBufferGeometry( 25*zoom, 30*zoom, 30*zoom ),
+    [
+      new THREE.MeshPhongMaterial({color, flatShading: true}),
+      new THREE.MeshPhongMaterial({color, flatShading: true, map: truckFrontTexture}),
+      new THREE.MeshPhongMaterial({color, flatShading: true, map: truckRightSideTexture}),
+      new THREE.MeshPhongMaterial({color, flatShading: true, map: truckLeftSideTexture}),
+      new THREE.MeshPhongMaterial({color, flatShading: true}),
+      new THREE.MeshPhongMaterial({color, flatShading: true})
+    ]
   );
-  cabin.position.x = -35*zoom;
-  cabin.position.z = 25*zoom;
+  cabin.position.x = -40*zoom;
+  cabin.position.z = 20*zoom;
   cabin.castShadow = true;
   cabin.receiveShadow = true;
   truck.add(cabin);
