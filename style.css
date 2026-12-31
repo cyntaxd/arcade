@@ -80,7 +80,7 @@ a {
     color: var(--text);
 }
 
-button {
+.game-button {
     width: 5rem;
     height: 1.5rem;
     font-family: 'DM Sans', sans-serif;
@@ -92,11 +92,11 @@ button {
     transition: all var(--transition-fast);
 }
 
-button:active {
+.game-button:active {
     transform: scale(0.95);
 }
 
-button:hover {
+.game-button:hover {
     border: 1px solid var(--border-bright);
     font-weight: bold;
 }

@@ -2,77 +2,25 @@
 
 const WORD_LENGTH = 5;
 const MAX_GUESSES = 6;
-const WORDS = [
-    'APPLE',
-    'ADDAX',
-    'BEACH',
-    'BRAIN',
-    'BREAD',
-    'BRUSH',
-    'CHAIR',
-    'CHEST',
-    'CHORD',
-    'CLICK',
-    'CLOCK',
-    'CLOUD',
-    'DANCE',
-    'DIARY',
-    'DRINK',
-    'DRIVE',
-    'EARTH',
-    'FEAST',
-    'FIELD',
-    'FRUIT',
-    'GLASS',
-    'GLEBA',
-    'GRAPE',
-    'GREEN',
-    'GROUND',
-    'GUARD',
-    'HEART',
-    'HOUSE',
-    'JUICE',
-    'KYLIX',
-    'LIGHT',
-    'LEMON',
-    'MUJIK',
-    'MUSIC',
-    'NIGHT',
-    'OCEAN',
-    'PIANO',
-    'PILOT',
-    'PLANE',
-    'PHONE',
-    'PIZZA',
-    'PLANT',
-    'QAJAQ',
-    'RADIO',
-    'RIVER',
-    'ROBOT',
-    'SHIRT',
-    'SHOES',
-    'SMILE',
-    'SNAKE',
-    'SPACE',
-    'SPOON',
-    'STORM',
-    'TABLE',
-    'TIGER',
-    'TOAST',
-    'TOUCH',
-    'TRAIN',
-    'TRUCK',
-    'VEXIL',
-    'VOICE',
-    'WATER',
-    'WATCH',
-    'WHALE',
-    'WORLD',
-    'WRITE',
-    'YOUTH',
-    'ZEBRA',
-    'ZORIL',
-];
+let WORDS = new Set();
+let WORD_LIST = [];
+
+async function loadDictionary() {
+    const response = await fetch('five-letter-words.txt');
+    if (!response.ok) {
+        throw new Error(`Could not load dictionary: ${response.status}`);
+    }
+
+    const text = await response.text();
+
+    WORDS = new Set(
+        text
+            .split(/\r?\n/)
+            .map(word => word.trim().toUpperCase())
+            .filter(word => word.length === WORD_LENGTH)
+    );
+    WORD_LIST = Array.from(WORDS);
+}
 
 let targetWord = '';
 let currentGuess = '';
@@ -93,11 +41,12 @@ const boardElement = document.getElementById('board');
 const keyboardElement = document.getElementById('keyboard');
 const messageContainer = document.getElementById('message-container');
 
-function init() {
-    targetWord = WORDS[Math.floor(Math.random() * WORDS.length)];
-    createBoard();
-    createKeyboard();
-    setupEventListeners();
+function getRandomWord() {
+    if (WORD_LIST.length === 0) {
+        return '';
+    }
+
+    return WORD_LIST[Math.floor(Math.random() * WORD_LIST.length)];
 }
 
 function createBoard() {
@@ -203,14 +152,8 @@ function clearCurrentGuess() {
 }
 
 async function isValidWord(word) {
-    if (WORDS.includes(word)) {
-        return true;
-    }
-
-    const response = await fetch(
-        `https://api.dictionaryapi.dev/api/v2/entries/en/${word.toLowerCase()}`
-    );
-    return response.ok;
+    word = word.toUpperCase();
+    return WORDS.has(word);
 }
 
 async function submitGuess() {
@@ -387,7 +330,7 @@ function resetGame() {
     guesses = [];
     gameOver = false;
     isAnimating = false;
-    targetWord = WORDS[Math.floor(Math.random() * WORDS.length)];
+    targetWord = getRandomWord();
     createBoard();
     createKeyboard();
     showMessage('New Word Loaded!');
@@ -436,6 +379,21 @@ function setupEventListeners() {
         }
         
     }
+}
+
+async function init() {
+    try {
+        await loadDictionary();
+    } catch (error) {
+        console.error(error);
+        showMessage('Could not load dictionary.');
+        return;
+    }
+
+    targetWord = getRandomWord();
+    createBoard();
+    createKeyboard();
+    setupEventListeners();
 }
 
 window.onload = init;

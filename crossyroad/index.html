@@ -5,6 +5,7 @@
         <link rel="icon" href="../content/crossyroad-icon.png">
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width">
+        <meta name="description" content="crossy road game, mobile and desktop friendly">
         <link rel="stylesheet" href="../style.css">
         <link rel="stylesheet" href="crossyroad.css">
     </head>
@@ -22,7 +23,7 @@
             <h1>crossyroad</h1>
             <div class="flex column gap-3">
                 <p>an iconic yet simple game of getting the chicken to the other side. control with wasd, arrow keys or the button controls</p>
-                <button onclick="document.getElementById('CR-stats-modal').classList.toggle('hidden');">stats</button>
+                <button class="game-button" onclick="document.getElementById('CR-stats-modal').classList.toggle('hidden');">stats</button>
             </div>
         </div>
 
@@ -33,9 +34,9 @@
                     <div class="stat-item flex column gap-2"><span class="stat-val " id="stat-played">0</span><span class="stat-label">Played</span></div>
                     <div class="stat-item flex column gap-2"><span class="stat-val" id="stat-score">0</span><span class="stat-label">High Score</span></div>
                 </div>
-                <div class="flex column gap-2">
-                    <button onclick="document.getElementById('CR-stats-modal').classList.toggle('hidden');" id="close">Close</button>
-                    <button onclick="resetStats()" id="reset">RESET</button>
+                <div class="flex column gap-3">
+                    <button class="game-button" onclick="document.getElementById('CR-stats-modal').classList.toggle('hidden');" id="close">Close</button>
+                    <button class="game-button" onclick="resetStats()" id="reset">RESET</button>
                 </div>
             </div>
 
@@ -45,28 +46,28 @@
 
                 <div id="controls" class="flex align-end justify-center">
                     <div>
-                        <button id="forward">
+                        <button id="forward" class="game-button">
                             <svg width="30" height="30" viewBox="0 0 10 10">
                                 <g transform="rotate(0, 5, 5)">
                                     <path d="M5,4 L7, 6 L3,6 L5,4" />
                                 </g>
                             </svg>
                         </button>
-                        <button id="left">
+                        <button id="left" class="game-button">
                             <svg width="30" height="30" viewBox="0 0 10 10">
                                 <g transform="rotate(-90, 5, 5)">
                                     <path d="M5,4 L7, 6 L3,6 L5,4" />
                                 </g>
                             </svg>
                         </button>
-                        <button id="backward">
+                        <button id="backward" class="game-button">
                             <svg width="30" height="30" viewBox="0 0 10 10">
                                 <g transform="rotate(180, 5, 5)">
                                     <path d="M5,4 L7,6 L3,6 L5,4" />
                                 </g>
                             </svg>
                         </button>
-                        <button id="right">
+                        <button id="right" class="game-button">
                             <svg width="30" height="30" viewBox="0 0 10 10">
                                 <g transform="rotate(90, 5,5)">
                                     <path d="M5,4 L7,6 L3,6 L5,4" />
