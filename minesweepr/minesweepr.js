@@ -42,6 +42,17 @@ document.addEventListener('DOMContentLoaded', function init() {
         freeCells = cellCount - mines;
     }
 
+    function setBoard(level) {
+        grid.html(statusIndicator).removeClass('disabled lose win').addClass('unstarted');
+        setLevel(level);
+        unstarted = true;
+        for (r = 0; r < rows; r++) {
+            m--;
+            continue;
+        }
+        takeCells.push(mineCell);
+        freeCells[mineCell].classList.add("mine");
+    }
 
 
     body.classList.add('loaded');
