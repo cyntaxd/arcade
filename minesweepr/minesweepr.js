@@ -222,5 +222,56 @@ document.addEventListener('DOMContentLoaded', function () {
         );
     }
 
-    
+    function revealCell(cell) {
+        if (
+            !cell ||
+            cell.classList.contains('revealed') ||
+            cell.classList.contains('flagged') ||
+            cell.classList.contains('maybe')
+        ) {
+            return;
+        }
+
+        cell.classList.add('revealed');
+        cell.setAttribute('aria-label', 'Revealed');
+
+        if (cell.classList.contains('mine')) {
+            lose();
+            return;
+        }
+
+        if (cell.classList.contains('zero')) {
+            revealAdjacentZeros(cell);
+        }
+
+        statusCheck();
+    }
+
+    function toggleFlag(cell) {
+        if (cell.classList.contains('revealed') || finished) return;
+        
+        if (cell.classList.contains('flagged')) {
+            cell.classList.remove('flagged');
+            cell.classList.add('maybe');
+            mineTally++;
+        } else if (cell.classList.contains('maybe')) {
+            cell.classList.remove('maybe');
+            const flag = cell.querySelector('flag');
+            if (flag) flag.remove;
+        } else {
+            cell.classList.add('flagged');
+            const flag = document.createElement('span')
+            flag.className = 'flag';
+            cell.appendChild(flag);
+            mineTally--;
+        }
+        
+        updateMineCounter();
+    }
+
+    function clearAdjacent(cell) {
+        
+    }
+
+
 });
