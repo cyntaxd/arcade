@@ -327,6 +327,36 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
+    function statusCheck() {
+        const revealedFreeCells = grid.querySelectorAll(
+            '.cell.revealed:not(.mine)'
+        ).length;
+
+        if (revealedFreeCells === freeCells) {
+            stopTimer();
+            finished = true;
+
+            grid.classList.remove('unstarted');
+            grid.classList.add('disabled', 'win');
+
+            resetHighScore(level, time);
+        }
+    }
+
+    function lose() {
+        if (finished) return;
+
+        finished = true;
+        stopTimer();
+
+        grid.classList.remove('unstarted');
+        grid.classList.add('disabled', 'lose');
+
+        grid.querySelectorAll('.cell.mine').forEach(function (mine) {
+            mine.classList.add('revealed');
+        });
+    }
+
     
 
 
