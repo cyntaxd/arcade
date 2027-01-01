@@ -1,59 +1,199 @@
-document.addEventListener('DOMContentLoaded', function init() {
+document.addEventListener('DOMContentLoaded', function () {
     const body = document.body;
-    let document,
-        time,
-        unstarted;
     const board = document.querySelector('#board');
     const grid = document.querySelector('#grid');
-    const timer = document.querySelector('#timer');
+    const timerDisplay = document.querySelector('#timer');
     const mineCounter = document.querySelector('#minecounter');
     const levelSelect = document.querySelector('#level');
+    const resetButton = document.querySelector('.reset');
+
     const levels = {
-        'beginner': '9x9x10',
-        'intermediate': '16x16x44',
-        'expert': '16x30x99'
+        beginner: { rows: 9, columns: 9, mines: 10 },
+        intermediate: { rows: 16, columns: 16, mines: 44 },
+        expert: { rows: 16, columns: 30, mines: 99 }
     };
-    const level = levelSelect.value;
-    let levelParams,
-        rows,
-        rowElements,
-        columns,
-        cellCount,
-        mines,
-        freeCells,
-        mineTally,
-        pauseTime,
-        beginnerHighScore = 999,
-        intermediateHighScore = 999,
-        expertHighScore = 999;
-    const countColors = {0: '', 1: 'blue', 2: 'green', 3: 'red', 4: 'blue-dark', 5: 'maroon', 6: 'turquoise', 7: 'purple', 8: 'gray-dark'};
 
-    time = 0;
-    timer = false;
-    unstarted = true;
-    const statusIndicator = '<div class="status-indicator"></div>';
+    const countColors = {
+        0: '',
+        1: 'blue',
+        2: 'green',
+        3: 'red',
+        4: 'blue-dark',
+        5: 'maroon',
+        6: 'turquoise',
+        7: 'purple',
+        8: 'gray-dark'
+    };
 
-    function setLevel(level) {
-        levelParams = levels[level];
-        rows = parseInt(levelParams.split('x')[0]);
-        columns = parseInt(levelParams.split('x')[1]);
-        cellCount = rows*columns;
-        mines = levelParams.split('x')[2];
-        freeCells = cellCount - mines;
-    }
-
-    function setBoard(level) {
-        grid.html(statusIndicator).removeClass('disabled lose win').addClass('unstarted');
-        setLevel(level);
-        unstarted = true;
-        for (r = 0; r < rows; r++) {
-            m--;
-            continue;
-        }
-        takeCells.push(mineCell);
-        freeCells[mineCell].classList.add("mine");
-    }
-
+    let level = levelSelect.value;
+    let rows = 0;
+    let columns = 0;
+    let mineCount = 0;
+    let mineTally = 0;
+    let freeCells = 0;
+    let timer = null;
+    let time = 0;
+    let unstarted = true;
+    let pausedTime = null;
+    let finished = false;
 
     body.classList.add('loaded');
-});
+
+    function formatCounter(value) {
+        return value < 10 ? '0' + value : String(value);
+    }
+
+    function resetTimer() {
+        window.clearInterval(timer);
+        timer = null;
+        time = 0;
+        timerDisplay.textContent = '000';
+    }
+
+    function startTimer() {
+        if (timer !== null) return;
+
+        timer = window.setInterval(function () {
+            time++;
+
+            if (time < 10) {
+                timerDisplay.textContent = '00' + time;
+            } else if (time < 100) {
+                timerDisplay.textContent = '0' + time;
+            } else {
+                timerDisplay.textContent = String(time);
+            }
+        }, 1000);
+    }
+
+    function stopTimer() {
+        window.clearInterval(timer);
+        timer = null;
+    }
+
+    function setLevel(selectedLevel) {
+        level = selectedLevel;
+
+        const settings = levels[level];
+        rows = settings.rows;
+        columns = settings.columns;
+        mineCount = settings.mines;
+        freeCells = rows * columns - mineCount;
+    }
+
+    function setBoard(selectedLevel) {
+        stopTimer();
+        resetTimer();
+        setLevel(selectedLevel);
+
+        unstarted = true;
+        finished = false;
+        pausedTime = null;
+        mineTally = mineCount;
+
+        mineCounter.textContent = formatCounter(mineTally);
+        grid.innerHTML = '<div class="status-indicator"></div>';
+        grid.className = 'unstarted';
+
+        for (let row = 0; row < rows; row++) {
+            const rowElement = document.createElement('div');
+            rowElement.className = 'row';
+
+            for (let column = 0; column < columns; column++) {
+                const index = row * columns + column;
+                const cell = document.createElement('div');
+
+                cell.className = 'cell';
+                cell.dataset.cell = String(index);
+                cell.setAttribute('role', 'button');
+                cell.setAttribute('aria-label', 'Hidden cell');
+
+                rowElement.appendChild(cell);
+            }
+
+            grid.appendChild(rowElement);
+        }
+    }
+
+    function getCell(index) {
+        return grid.querySelector(
+            '.cell[data-cell="' + index + '"]"'
+        );
+    }
+
+    function getAdjacentIndexes(index) {
+        const row = Math.floor(index/columns);
+        const column = index % columns;
+        const adjacent = [];
+        
+        for (let rowOffset = -1; rowOffset <= 1; rowOffset++) {
+            for (let columnOffset = -1; columnOffset <= 1; columnOffset++) {
+                if (rowOffset === 0 && columnOffset === 0) continue;
+
+                const adjacentRow = row + rowOffset;
+                const adjacentColumn = column + columnOffset;
+
+                if (
+                    adjacentRow >= 0 &&
+                    adjacentRow < rows &&
+                    adjacentColumn >= 0 &&
+                    adjacentColumn < columns
+                ) {
+                    adjacent.push(adjacentColumn * columns + adjacentColumn);
+                }
+            }
+        }
+
+        return adjacent;
+    }
+
+    function layMines(firstIndex) {
+        const safeIndexes = newSet([
+            firstIndex,
+            ...getAdjacentIndexes(firstIndex)
+        ]);
+
+        const availableIndexes = [];
+
+        for (let index = 0; index < rows * columns; index++) {
+            if (!safeIndexes.has(index)) {
+                availableIndexes.push(index);
+            }
+        }
+
+        for (let index = availableIndexes.length -1; index > 0; index--) {
+            const randomIndex = Math.floor(Math.random() * (index + 1));
+            const temporary = availableIndexes[index];
+
+            availableIndexes[index] = availableIndexes[randomIndex];
+            availableIndexes[randomIndex] = temporary;
+        }
+
+        for (let index = 0; index < mineCount; index++) {
+            getCell(availableIndexes[index]).classList.add('mine');
+        }
+
+        grid.querySelectorAll('.cell').forEach(function (cell) {
+            if (cell.classList.contains('mine')) return;
+
+            const index = Number(cell.dataset.cell);
+            const adjacentMines = getAdjacentIndexes(index).filter(
+                function (adjacentIndex) {
+                    return getCell(adjacentIndex).classList.contains('mine');
+                }
+            ).length;
+
+            if (adjacentMines > 0) {
+                const number = document.createElement('i');
+                number.textContent = String(adjacentMines);
+                cell.appendChild(number);
+                cell.classList.add(countColors[adjacentMines]);
+            } else {
+                cell.classList.add('zero');
+            }
+        });
+    }
+
+    
+
+}
