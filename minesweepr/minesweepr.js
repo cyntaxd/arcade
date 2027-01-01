@@ -371,7 +371,84 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function populateHighScore(selectedLevel, highScore, highlight) {
         let leaderboard = document.querySelector('#leaderboard');
+
+        if (!leaderboard) {
+            leaderboard = document.createElement('div');
+            leaderboard.id = 'leaderboard';
+            leaderboard.innerHTML = `
+                <h4>High Scores</h4>
+                <ul>
+                    <li class="beginner"></li>
+                    <li class="intermediate"></li>
+                    <li class="expert"></li>
+                </ul>
+                <div>
+                    <button id="score-reset" class="score-reset">Clear Scores</button>
+                </div>
+            `;
+
+            board.querySelector('bottom').appendChild(leaderboard);
+        }
+
+        ['beginner', 'intermediate', 'expert'].forEach(
+            function (scoreLevel) {
+                const storedScore = localStorage.getItem(scoreLevel);
+                const scoreItem =
+                    leaderboard.querySelector('.' + scoreLevel);
+
+                if (!scoreItem) return;
+
+                scoreItem.innerHTML =
+                    storedScore === null
+                        ? '<span>' + scoreLevel + '</span>: --'
+                        : '<span>' + scoreLevel + '</span>: ' +
+                          Number(storedScore) +
+                          ' seconds';
+            }
+        );
+
+        if (highlight) {
+            leaderboard.querySelectorAll('.highlight').forEach(
+                function (item) {
+                    item.classList.remove('highlight');
+                }
+            );
+
+            const scoreItem = leaderboard.querySelector('.' + selectedLevel);
+
+            if (scoreItem) {
+                scoreItem.classList.add('highlight');
+            }
+        }
     }
+
+    grid.addEventListener('click', function (event) {
+        const cell = event.target.closest('.cell');
+
+        if (!cell || finished) return;
+
+        event.preventEventDefault?.();
+        event.preventDefault();
+
+        if (unstarted) {
+            layMines(Number(cell.dataset.cell));
+            unstarted = false;
+            grid.classList.remove('unstarted')
+            startTimer();
+        }
+
+        if (event.altKey) {
+            toggleFlag(cell);
+            return;
+        }
+
+        if (cell.classList.contains('revealed')) {
+            clearAdjacent(cell);
+            return;
+        }
+
+        revealCell(cell);
+    });
 
 
 });
