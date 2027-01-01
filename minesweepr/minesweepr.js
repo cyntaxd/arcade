@@ -450,5 +450,62 @@ document.addEventListener('DOMContentLoaded', function () {
         revealCell(cell);
     });
 
+    grid.addEventListener('contextmenu', function (event) {
+        const cell = event.target.closest('.cell');
+
+        if (!cell) return;
+
+        event.preventDefault();
+
+        if (unstarted) {
+            layMines(Number(cell.dataset.cell));
+            unstarted = false;
+            grid.classList.remove('unstarted');
+            startTimer();
+        }
+
+        toggleFlag(cell);
+    });
+
+    grid.addEventListener('mousedown', function (event) {
+        const cell = event.target.closest('.cell');
+
+        if (
+            !cell ||
+            cell.classList.contains('revealed') ||
+            cell.classList.contains('flagged') ||
+            event.altKey ||
+            event.button === 2
+        ) {
+            return;
+        }
+
+        cell.classList.add('mousedown');
+    });
+
+    grid.addEventListener('mouseup', function() {
+        grid.querySelectorAll('.cell.mousedown').forEach(
+            function (cell) {
+                cell.classList.remove('mousedown');
+            }
+        );
+    });
+
+    grid.addEventListener('mouseleave', function() {
+        grid.querySelectorAll('.cell.mousedown').forEach(
+            function(cell) {
+                cell.classList.remove('mousedown');
+            }
+        );
+    });
+
+    window.addEventListener('blur', function() {
+        if (timer !== null) {
+            stopTimer();
+            pausedTime = time;
+        }
+    });
+
+    
 
 });
