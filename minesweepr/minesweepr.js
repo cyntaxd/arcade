@@ -357,7 +357,21 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    
+    function resetHighScore(selectedLevel, winTime) {
+        const previousScore = localStorage.getItem(selectedLevel);
+
+        if (
+            previousScore === null ||
+            winTime < Number(previousScore)
+        ) {
+            localStorage.setItem(selectedLevel, String(winTime));
+            populateHighScore(selectedLevel, winTime, true);
+        }
+    }
+
+    function populateHighScore(selectedLevel, highScore, highlight) {
+        let leaderboard = document.querySelector('#leaderboard');
+    }
 
 
 });
