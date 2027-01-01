@@ -483,7 +483,7 @@ document.addEventListener('DOMContentLoaded', function () {
         cell.classList.add('mousedown');
     });
 
-    grid.addEventListener('mouseup', function() {
+    grid.addEventListener('mouseup', function () {
         grid.querySelectorAll('.cell.mousedown').forEach(
             function (cell) {
                 cell.classList.remove('mousedown');
@@ -491,7 +491,7 @@ document.addEventListener('DOMContentLoaded', function () {
         );
     });
 
-    grid.addEventListener('mouseleave', function() {
+    grid.addEventListener('mouseleave', function () {
         grid.querySelectorAll('.cell.mousedown').forEach(
             function(cell) {
                 cell.classList.remove('mousedown');
@@ -499,13 +499,45 @@ document.addEventListener('DOMContentLoaded', function () {
         );
     });
 
-    window.addEventListener('blur', function() {
+    window.addEventListener('blur', function () {
         if (timer !== null) {
             stopTimer();
             pausedTime = time;
         }
     });
 
-    
+    window.addEventListener('focus', function () {
+        if (pausedTime !== null && !finished) {
+            time = pausedTime;
+            pausedTime = null;
+            startTimer();
+        }
+    });
 
+     levelSelect.addEventListener('change', function () {
+        setBoard(levelSelect.value);
+    });
+
+    resetButton.addEventListener('click', function () {
+        setBoard(level);
+    });
+
+    board.querySelector('.bottom').addEventListener(
+        'click',
+        function (event) {
+            if (!event.target.closest('#score-reset')) return;
+
+            localStorage.clear();
+
+            const leaderboard =
+                document.querySelector('#leaderboard');
+
+            if (leaderboard) {
+                leaderboard.remove();
+            }
+        }
+    );
+
+    setBoard(level);
+    populateHighScore(level, null, false);
 });
