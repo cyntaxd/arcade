@@ -117,7 +117,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function getCell(index) {
         return grid.querySelector(
-            '.cell[data-cell="' + index + '"]"'
+            '.cell[data-cell="' + index + '"]'
         );
     }
 
@@ -139,7 +139,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     adjacentColumn >= 0 &&
                     adjacentColumn < columns
                 ) {
-                    adjacent.push(adjacentColumn * columns + adjacentColumn);
+                    adjacent.push(adjacentRow * columns + adjacentColumn);
                 }
             }
         }
@@ -148,7 +148,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function layMines(firstIndex) {
-        const safeIndexes = newSet([
+        const safeIndexes = new Set([
             firstIndex,
             ...getAdjacentIndexes(firstIndex)
         ]);
@@ -256,11 +256,11 @@ document.addEventListener('DOMContentLoaded', function () {
             mineTally++;
         } else if (cell.classList.contains('maybe')) {
             cell.classList.remove('maybe');
-            const flag = cell.querySelector('flag');
-            if (flag) flag.remove;
+            const flag = cell.querySelector('.flag');
+            if (flag) flag.remove();
         } else {
             cell.classList.add('flagged');
-            const flag = document.createElement('span')
+            const flag = document.createElement('span');
             flag.className = 'flag';
             cell.appendChild(flag);
             mineTally--;
@@ -387,7 +387,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 </div>
             `;
 
-            board.querySelector('bottom').appendChild(leaderboard);
+            board.querySelector('.bottom').appendChild(leaderboard);
         }
 
         ['beginner', 'intermediate', 'expert'].forEach(
@@ -427,7 +427,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
         if (!cell || finished) return;
 
-        event.preventEventDefault?.();
         event.preventDefault();
 
         if (unstarted) {
