@@ -194,6 +194,33 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    
+    function updateMineCounter() {
+        mineCounter.textContent = formatCounter(mineTally);
+    }
 
-}
+    function revealAdjacentZeros(cell) {
+        getAdjacentIndexes(Number(cell.dataset.cell)).forEach(
+            function (index) {
+                const adjacentCell = getCell(index);
+
+                if (
+                    !adjacentCell ||
+                    adjacentCell.classList.contains('mine') ||
+                    adjacentCell.classList.contains('revealed') ||
+                    adjacentCell.classList.contains('flagged')
+                ) {
+                    return;
+                }
+
+                adjacentCell.classList.add('revealed');
+                adjacentCell.setAttribute('aria-label', 'Revealed');
+
+                if (adjacentCell.classList.contains('zero')) {
+                    revealAdjacentZeros(adjacentCell);
+                }
+            }
+        );
+    }
+
+    
+});
