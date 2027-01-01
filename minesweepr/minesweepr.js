@@ -270,8 +270,64 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function clearAdjacent(cell) {
-        
+        if (
+            !cell.classList.contains('revealed') ||
+            cell.classList.contains('zero') ||
+            finished
+        ) {
+            return;
+        }
+
+        const adjacentIndexes = getAdjacentIndexes(Number(cell.dataset.cell));
+
+        let adjacentMines = 0;
+        let adjacentFlags = 0;
+
+        adjacentIndexes.forEach(function (index) {
+            const adjacentCell = getCell(index);
+
+            if (adjacentCell.classList.contains('mine')) {
+                adjacentMines++;
+            }
+ 
+            if (adjacentCell.classList.contains('flagged')) {
+                adjacentFlags++;
+            }
+        });
+
+        if (adjacentFlags !== adjacentMines) return;
+
+        let correctClear = true;
+
+        adjacentIndexes.forEach(function(index) {
+            const adjacentCell = getCell(index);
+
+            if (adjacentCell.classList.contains('mine')) {
+                if (!adjacentCell.classList.contains('flagged')) {
+                    adjacentCell.classList.add('revealed');
+                    correctClear = false;
+                }
+            } else if (adjacentCell.classList.contains('flagged')) {
+                adjacentCell.classList.add('incorrect');
+                correctClear = false;
+            }
+        });
+
+        if (!correctClear) {
+            lose();
+            return;
+        }
+
+        adjacentIndexes.forEach(function (index) {
+            const adjacentCell = getCell(index);
+
+            if (!adjacentCell.classList.contains('mine')) {
+                revealCell(adjacentCell);
+            }
+        });
     }
+
+    
 
 
 });
