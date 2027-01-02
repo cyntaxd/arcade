@@ -526,14 +526,13 @@ document.addEventListener('DOMContentLoaded', function () {
         function (event) {
             if (!event.target.closest('#score-reset')) return;
 
-            localStorage.clear();
+            ['beginner', 'intermediate', 'expert'].forEach(
+                function (scoreLevel) {
+                    localStorage.removeItem(scoreLevel);
+                }
+            );
 
-            const leaderboard =
-                document.querySelector('#leaderboard');
-
-            if (leaderboard) {
-                leaderboard.remove();
-            }
+            populateHighScore(level, null, false);
         }
     );
 
