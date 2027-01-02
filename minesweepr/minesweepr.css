@@ -171,6 +171,7 @@ html {
     margin: 0 auto;
     position: relative;
     display: inline-block;
+    border: 1px solid var(--border-subtle)
 }
 
 #grid ::-moz-selection {
@@ -186,20 +187,20 @@ html {
 }
 
 #grid.disabled .status-indicator {
+    padding: 1rem;
     top: 50%;
     left: 50%;
     z-index: 11;
-    width: 8vw;
-    height: 8vh;
+    width: fit-content;
+    height: fit-content;
     font-size: 4vw;
     cursor: pointer;
-    line-height: 8vw;
     position: absolute;
-    border-radius: 50%;
+    border-radius: 0;
     pointer-events: auto;
-    background-color: var(--page-bg);
+    background-color: var(--border-dark);
     transform: translate(-50%, -50%);
-    border: 1px solid rgba(51, 51, 51, 0.25);
+    border: 1px solid var(--border-muted);
 }
 
 #grid.disabled .status-indicator::after {
@@ -224,11 +225,21 @@ html {
     height: 24px;
     position: relative;
     background-color: var(--page-bg);
-    border: 1px solid var(--border-subtle);
+    border-right: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
     transition: all var(--transition-fast)
 }
 
+#grid .row .cell:last-child {
+    border-right: none;
+}
+
+#grid .row:last-child .cell {
+    border-bottom: none;
+}
+
 #grid .cell:hover {
+    z-index: 5000;
     border: 1px solid var(--border-bright);
 }
 
@@ -263,12 +274,9 @@ html {
     transform: translate(-50%, -50%);
 }
 
-#grid .cell:hover::before {
-    background-color: var(--page-bg);
-}
-
 #grid .cell.revealed {
-    border: 1px solid var(--border-muted);
+    border-right-color: var(--border-muted);
+    border-bottom-color: var(--border-muted);
     background-color: var(--bg-hover);
 }
 
