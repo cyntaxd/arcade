@@ -1,4 +1,6 @@
 @charset "UTF-8";
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@100..1000&display=swap');
+
 
 :root {
 
@@ -468,17 +470,27 @@ html {
     background-color: #fef178;
 }
 
-#leaderboard button {
-    border: none;
-    outline: none;
-    cursor: pointer;
+#score-reset.game-button,
+#score-reset.game-button:hover,
+#score-reset.game-button:active {
+    margin-top: var(--space-3);
+    width: fit-content;
+    height: fit-content;
+    padding: var(--space-2);
+    font-family: "Space Mono", monospace;
     font-size: 12px;
-    font-weight: 700;
-    -webkit-appearance: none;
-       -moz-appearance: none;
-            appearance: none;
-    background: none;
-    text-decoration: underline;
+    font-weight: normal;
+    transform: none;
+    color: var(--text);
+    background: transparent;
+    border: 1px solid var(--border-subtle);
+    transition: all var(--transition-fast);
+}
+
+#score-reset.game-button:hover,
+#score-reset.game-button:focus-visible {
+    font-weight: bold;
+    border-color: var(--border-bright);
 }
 
 .cell.white {

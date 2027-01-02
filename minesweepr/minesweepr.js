@@ -383,7 +383,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     <li class="expert"></li>
                 </ul>
                 <div>
-                    <button id="score-reset" class="score-reset">Clear Scores</button>
+                    <button id="score-reset" class="game-button">Clear Scores</button>
                 </div>
             `;
 
