@@ -90,7 +90,7 @@ html {
     color: #2a48ec;
 }
 
-.top {
+.content .top {
     border: 1px solid var(--border-muted);
     background-color: inherit;
     padding: var(--space-2)
