@@ -220,6 +220,7 @@ html {
 }
 
 #scoreboard .reset {
+    font-family: "DM Sans", sans-serif;
     padding: 0 4px;
     font-size: 24px;
     cursor: pointer;

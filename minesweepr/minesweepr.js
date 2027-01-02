@@ -92,7 +92,8 @@ document.addEventListener('DOMContentLoaded', function () {
         mineTally = mineCount;
 
         mineCounter.textContent = formatCounter(mineTally);
-        grid.innerHTML = '<div class="status-indicator"></div>';
+        grid.innerHTML =
+            '<div class="status-indicator" role="button" tabindex="0" aria-label="Reset board"></div>';
         grid.className = 'unstarted';
 
         for (let row = 0; row < rows; row++) {
@@ -518,6 +519,26 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     resetButton.addEventListener('click', function () {
+        setBoard(level);
+    });
+
+    grid.addEventListener('click', function (event) {
+        if (!event.target.closest('.status-indicator')) return;
+
+        setBoard(level);
+    });
+
+    grid.addEventListener('keydown', function (event) {
+        if (
+            event.key !== 'Enter' &&
+            event.key !== ' '
+        ) {
+            return;
+        }
+
+        if (!event.target.closest('.status-indicator')) return;
+
+        event.preventDefault();
         setBoard(level);
     });
 
