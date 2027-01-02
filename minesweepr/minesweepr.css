@@ -30,6 +30,48 @@ body {
     background-color: var(--page-bg);
 }
 
+.game-layout {
+    position: relative;
+    width: 100%;
+}
+
+.game-layout .game-center {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.game-layout .content {
+    width: max-content;
+    margin: 1.5rem 0 0;
+}
+
+#MS-help-modal {
+    position: absolute;
+    top: 150px;
+    right: calc(50% + 190px);
+    z-index: 30;
+    width: 220px;
+    padding: var(--space-3);
+    border: 1px solid var(--border-muted);
+    background: inherit;
+    text-align: left;
+}
+
+#MS-help-modal h2,
+#MS-help-modal p {
+    margin-top: 0;
+}
+
+@media (max-width: 900px) {
+    #MS-help-modal {
+        position: fixed;
+        top: 180px;
+        left: 12px;
+        right: auto;
+    }
+}
+
 *, *:before, *:after {
     box-sizing: inherit;
 }
