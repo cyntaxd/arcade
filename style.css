@@ -51,6 +51,7 @@
 
 .absolute { position: absolute; }
 .hidden { display: none; }
+.visibility-hidden { visibility: hidden; }
 
 html,
 body {

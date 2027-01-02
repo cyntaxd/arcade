@@ -109,6 +109,48 @@ html {
     justify-content: space-between;
 }
 
+#minecounter-wrap,
+.minecounter-wrap {
+    position: relative;
+}
+
+#scoreboard .help-button {
+    position: absolute;
+    top: 38px;
+    left: 50%;
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    transform: translateX(-50%);
+    border: 1px solid var(--border-subtle);
+    border-radius: 50%;
+    color: var(--text);
+    background: var(--dark-page-hi);
+    font: 700 11px/16px "Space Mono", monospace;
+    cursor: pointer;
+}
+
+#scoreboard .help-button:hover,
+#scoreboard .help-button:focus-visible {
+    border-color: var(--border-bright);
+    outline: none;
+}
+
+.game-help {
+    position: absolute;
+    top: 60px;
+    left: 0;
+    z-index: 20;
+    width: 180px;
+    padding: 8px;
+    border: 1px solid var(--border-muted);
+    background: var(--border-dark);
+    color: var(--text);
+    font-size: 12px;
+    line-height: 1.4;
+    text-align: left;
+}
+
 #scoreboard > div:nth-child(2) {
     white-space: nowrap;
 }
