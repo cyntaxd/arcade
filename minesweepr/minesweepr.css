@@ -96,10 +96,21 @@ html {
     padding: var(--space-2)
 }
 
+#board {
+    max-width: none;
+    height: auto;
+    border: none;
+    box-shadow: none;
+}
+
 #scoreboard {
     display: flex;
     padding-bottom: 12px;
     justify-content: space-between;
+}
+
+#scoreboard > div:nth-child(2) {
+    white-space: nowrap;
 }
 
 #scoreboard .select-wrap {
@@ -160,11 +171,11 @@ html {
 }
 
 #scoreboard .counter:first-of-type {
-  margin-right: 20px;
+  margin-right: 8px;
 }
 
 #scoreboard .counter:last-of-type {
-  margin-left: 20px;
+  margin-left: 8px;
 }
 
 #grid {
